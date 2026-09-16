@@ -1,0 +1,22 @@
+.home-section {
+  padding-block: var(--space-section);
+  scroll-margin-top: 2rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 4.8vw, 5rem);
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  margin: 1.5rem 0 2rem;
+}
+.section-title em {
+  font-weight: 400;
+  color: var(--color-camel);
+}
+.section-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  margin: 0.8rem 0;
+}

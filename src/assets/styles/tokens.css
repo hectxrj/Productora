@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light;
+  --color-background: #fbf9f5;
+  --color-ivory: #f5f0e8;
+  --color-beige: #d9cbbb;
+  --color-camel: #a77c55;
+  --color-espresso: #33261f;
+  --color-charcoal: #171513;
+  --color-text: var(--color-espresso);
+  --color-text-muted: #70645a;
+  --color-border: var(--color-beige);
+  --color-focus: var(--color-camel);
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --container-width: 85rem;
+  --space-gutter: clamp(1.5rem, 5.1vw, 6rem);
+  --space-section: clamp(5rem, 10vw, 10rem);
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
