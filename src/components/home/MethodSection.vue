@@ -1,379 +1,466 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import MethodObject from '@/components/method/MethodObject.vue'
-
-type MethodType = 'listen' | 'understand' | 'create'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 interface MethodStep {
   letter: string
-  type: MethodType
   title: string
   summary: string
   detail: string
+  image: string
+  alt: string
 }
+
+const AUTOPLAY_DELAY = 6500
 
 const steps: MethodStep[] = [
   {
     letter: 'T',
-    type: 'listen',
     title: 'Te escuchamos.',
     summary: 'Todo empieza por comprender qué te hace diferente.',
     detail:
       'Nos acercamos a tu marca, sus objetivos y su contexto para encontrar la pregunta adecuada antes de proponer una respuesta.',
+    image: '/images/projects/creative-interview.jpg',
+    alt: 'Mesa de trabajo con referencias visuales para definir una idea',
   },
   {
     letter: 'E',
-    type: 'understand',
     title: 'Entendemos tu visión.',
     summary: 'Ordenamos las ideas hasta convertirlas en una dirección clara.',
     detail:
       'Conectamos estrategia, narrativa y estética para definir una mirada compartida que guíe cada decisión del proyecto.',
+    image: '/images/projects/camera-monitor.jpg',
+    alt: 'Proceso de dirección visual y desarrollo de una propuesta audiovisual',
   },
   {
     letter: 'C',
-    type: 'create',
     title: 'Creamos tu mejor versión.',
     summary: 'La dirección toma forma y se convierte en una experiencia.',
     detail:
       'Trasladamos la idea a vídeo, fotografía, web y contenido, cuidando cada plano y cada punto de contacto.',
+    image: '/images/projects/production-setup.jpg',
+    alt: 'Rodaje audiovisual con cámara y equipo de producción',
   },
 ]
 
 const active = ref(0)
+const isPaused = ref(false)
 const current = computed(() => steps[active.value]!)
-const previous = computed(() => steps[(active.value - 1 + steps.length) % steps.length]!)
-const next = computed(() => steps[(active.value + 1) % steps.length]!)
-let pointerStart = 0
+let autoplayTimer: number | undefined
+
+function stopAutoplay() {
+  window.clearInterval(autoplayTimer)
+  autoplayTimer = undefined
+}
+
+function startAutoplay() {
+  stopAutoplay()
+  if (isPaused.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  autoplayTimer = window.setInterval(() => {
+    active.value = (active.value + 1) % steps.length
+  }, AUTOPLAY_DELAY)
+}
 
 function show(index: number) {
   active.value = (index + steps.length) % steps.length
+  startAutoplay()
 }
 
-function handleKey(event: KeyboardEvent) {
-  if (event.key === 'ArrowLeft') show(active.value - 1)
-  if (event.key === 'ArrowRight') show(active.value + 1)
+function pause() {
+  isPaused.value = true
+  stopAutoplay()
 }
 
-function startSwipe(event: PointerEvent) {
-  pointerStart = event.clientX
+function resume() {
+  isPaused.value = false
+  startAutoplay()
 }
 
-function endSwipe(event: PointerEvent) {
-  const distance = event.clientX - pointerStart
-  if (Math.abs(distance) < 45) return
-  show(active.value + (distance < 0 ? 1 : -1))
+function handleVisibilityChange() {
+  if (document.hidden) stopAutoplay()
+  else startAutoplay()
 }
+
+onMounted(() => {
+  startAutoplay()
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+})
+
+onBeforeUnmount(() => {
+  stopAutoplay()
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
+})
 </script>
 
 <template>
   <section
     id="metodo"
-    class="method-carousel"
+    class="method-story"
     aria-labelledby="method-title"
-    tabindex="0"
-    @keydown="handleKey"
-    @pointerdown="startSwipe"
-    @pointerup="endSwipe"
+    @mouseenter="pause"
+    @mouseleave="resume"
+    @focusin="pause"
+    @focusout="resume"
   >
-    <div class="method-backdrop" aria-hidden="true"></div>
-
     <header class="method-heading">
       <p class="eyebrow">Método TEC</p>
       <p>Una forma de mirar. Una forma de hacer.</p>
     </header>
 
-    <button
-      class="side-step side-left"
-      type="button"
-      :aria-label="`Mostrar ${previous.title}`"
-      @click="show(active - 1)"
-    >
-      <MethodObject :type="previous.type" decorative />
-      <span>{{ previous.letter }} · {{ previous.title }}</span>
-    </button>
+    <div class="method-stage">
+      <div class="method-media">
+        <Transition name="method-image">
+          <img :key="current.letter" :src="current.image" :alt="current.alt" />
+        </Transition>
 
-    <div class="featured-step" aria-live="polite">
-      <div :key="current.letter" class="featured-object" aria-hidden="true">
-        <MethodObject :type="current.type" decorative />
-      </div>
-
-      <div class="featured-copy">
-        <p class="step-letter">{{ current.letter }}</p>
-        <div :key="current.letter">
-          <h1 id="method-title">{{ current.title }}</h1>
-          <p class="step-summary">{{ current.summary }}</p>
-          <p class="step-detail">{{ current.detail }}</p>
+        <div class="method-counter" aria-hidden="true">
+          <span>{{ String(active + 1).padStart(2, '0') }}</span>
+          <span>{{ String(steps.length).padStart(2, '0') }}</span>
         </div>
       </div>
+
+      <article :key="current.letter" class="method-copy">
+        <p class="method-letter" aria-hidden="true">{{ current.letter }}</p>
+        <div>
+          <p class="method-kicker">{{ current.letter }} · Método TEC</p>
+          <h1 id="method-title">{{ current.title }}</h1>
+          <p class="method-summary">{{ current.summary }}</p>
+          <p class="method-detail">{{ current.detail }}</p>
+        </div>
+
+        <div class="method-arrows">
+          <button type="button" aria-label="Ver la etapa anterior" @click="show(active - 1)">
+            ←
+          </button>
+          <button type="button" aria-label="Ver la etapa siguiente" @click="show(active + 1)">
+            →
+          </button>
+        </div>
+      </article>
     </div>
 
-    <button
-      class="side-step side-right"
-      type="button"
-      :aria-label="`Mostrar ${next.title}`"
-      @click="show(active + 1)"
-    >
-      <MethodObject :type="next.type" decorative />
-      <span>{{ next.letter }} · {{ next.title }}</span>
-    </button>
-
-    <nav class="method-controls" aria-label="Etapas del Método TEC">
+    <nav class="method-tabs" aria-label="Etapas del Método TEC">
       <button
         v-for="(step, index) in steps"
         :key="step.letter"
         type="button"
         :class="{ active: active === index }"
         :aria-current="active === index ? 'step' : undefined"
-        :aria-label="`Mostrar ${step.title}`"
         @click="show(index)"
       >
-        {{ step.letter }}
+        <span class="tab-letter">{{ step.letter }}</span>
+        <span class="tab-title">{{ step.title }}</span>
+        <span class="tab-progress" aria-hidden="true"></span>
       </button>
     </nav>
-    <p class="interaction-note">Desliza o utiliza las flechas del teclado</p>
   </section>
 </template>
 
 <style scoped>
-.method-carousel {
-  position: relative;
+.method-story {
   min-height: 100svh;
+  padding: clamp(7.5rem, 12vw, 10rem) var(--space-gutter) clamp(2rem, 4vw, 4rem);
   overflow: hidden;
   background: var(--color-ivory);
   color: var(--color-espresso);
-  isolation: isolate;
-  touch-action: pan-y;
 }
-.method-carousel:focus {
-  outline: none;
-}
-.method-carousel:focus-visible {
-  outline: 2px solid var(--color-camel);
-  outline-offset: -4px;
-}
-.method-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 50% 43%, #a77c553b 0, transparent 31%),
-    radial-gradient(circle at 10% 55%, #ffffff73 0, transparent 24%),
-    radial-gradient(circle at 90% 55%, #ffffff73 0, transparent 24%),
-    linear-gradient(180deg, var(--color-ivory), #e9dfd2);
-}
+
 .method-heading {
-  position: absolute;
-  z-index: 3;
-  top: clamp(7.5rem, 12vw, 10.5rem);
-  right: var(--space-gutter);
-  left: var(--space-gutter);
   display: flex;
   justify-content: space-between;
+  gap: 2rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid #33261f2e;
 }
+
 .method-heading p {
   margin: 0;
   font-size: 0.65rem;
   letter-spacing: 0.17em;
   text-transform: uppercase;
 }
+
 .method-heading p:last-child {
   color: var(--color-text-muted);
 }
-.featured-step {
+
+.method-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.75fr);
+  min-height: clamp(31rem, 62vh, 48rem);
+  border-bottom: 1px solid #33261f2e;
+}
+
+.method-media {
+  position: relative;
+  min-height: 31rem;
+  overflow: hidden;
+  background: #d8cec2;
+}
+
+.method-media::after {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 10rem var(--space-gutter) 8rem;
+  content: '';
+  background: linear-gradient(180deg, transparent 55%, #1f171136);
+  pointer-events: none;
 }
-.featured-object {
-  width: clamp(19rem, 38vw, 35rem);
-  aspect-ratio: 1;
-  animation: featured-float 7s ease-in-out infinite;
+
+.method-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.featured-copy {
+
+.method-image-enter-active,
+.method-image-leave-active {
+  transition:
+    opacity 0.8s var(--ease-cinematic),
+    transform 1.2s var(--ease-cinematic);
+}
+
+.method-image-enter-from {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.method-image-leave-to {
+  opacity: 0;
+}
+
+.method-counter {
   position: absolute;
   z-index: 2;
-  bottom: clamp(6rem, 10vh, 8rem);
-  left: 50%;
-  width: min(42rem, calc(100% - 3rem));
-  text-align: center;
-  transform: translateX(-50%);
+  right: 1.4rem;
+  bottom: 1.2rem;
+  display: flex;
+  gap: 2.5rem;
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
 }
-.step-letter {
-  display: grid;
-  place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  margin: 0 auto 1rem;
-  border: 1px solid #33261f66;
-  border-radius: 50%;
-  color: var(--color-camel);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-}
-.featured-copy h1 {
-  margin: 0;
-  font: 400 clamp(3.2rem, 6.2vw, 6.8rem) / 0.9 var(--font-display);
-  letter-spacing: -0.05em;
-  text-wrap: balance;
-}
-.step-summary {
-  margin: 1.25rem auto 0;
-  color: var(--color-espresso);
-  font-size: clamp(0.82rem, 1.1vw, 1rem);
-}
-.step-detail {
-  max-width: 36rem;
-  margin: 0.65rem auto 0;
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-}
-.side-step {
-  position: absolute;
-  z-index: 3;
-  top: 48%;
-  width: clamp(10rem, 17vw, 16rem);
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-espresso);
-  cursor: pointer;
-  transform: translateY(-50%);
-  transition:
-    transform 0.5s var(--ease-cinematic),
-    opacity 0.5s;
-}
-.side-step:hover {
-  transform: translateY(-50%) scale(1.055);
-}
-.side-left {
-  left: max(-7rem, -7vw);
-}
-.side-right {
-  right: max(-7rem, -7vw);
-}
-.side-step span {
+
+.method-counter span:first-child::after {
   position: absolute;
   top: 50%;
-  color: var(--color-text-muted);
-  font-size: 0.57rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  left: 1.65rem;
+  width: 1.6rem;
+  height: 1px;
+  background: #ffffff9c;
+  content: '';
 }
-.side-left span {
-  left: calc(100% + 0.5rem);
-}
-.side-right span {
-  right: calc(100% + 0.5rem);
-}
-.method-controls {
-  position: absolute;
-  z-index: 4;
-  bottom: 2.2rem;
-  left: 50%;
+
+.method-copy {
   display: flex;
-  gap: 0.5rem;
-  transform: translateX(-50%);
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.75rem, 3.2vw, 3.5rem);
+  animation: method-copy-in 0.7s var(--ease-cinematic) both;
 }
-.method-controls button {
+
+.method-letter {
+  margin: 0;
+  color: var(--color-camel);
+  font: 400 clamp(4rem, 8vw, 8rem) / 0.75 var(--font-display);
+}
+
+.method-kicker {
+  margin: 0 0 1rem;
+  color: var(--color-camel);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.method-copy h1 {
+  margin: 0;
+  font: 400 clamp(2.8rem, 4.4vw, 5rem) / 0.9 var(--font-display);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.method-summary {
+  max-width: 29rem;
+  margin: 1.4rem 0 0;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  line-height: 1.45;
+}
+
+.method-detail {
+  max-width: 31rem;
+  margin: 0.8rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.method-arrows {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 2rem;
+}
+
+.method-arrows button {
   display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: 0;
   place-items: center;
-  width: 2.7rem;
-  height: 2.7rem;
-  border: 1px solid #33261f4f;
+  border: 1px solid #33261f52;
   border-radius: 50%;
   background: transparent;
-  color: var(--color-espresso);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.method-arrows button:focus-visible {
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+
+.method-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.method-tabs button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  min-height: 5.5rem;
+  padding: 1.25rem 0;
+  overflow: hidden;
+  border: 0;
+  border-right: 1px solid #33261f2e;
+  background: transparent;
+  color: var(--color-text-muted);
+  text-align: left;
   cursor: pointer;
 }
-.method-controls button.active {
-  border-color: var(--color-camel);
-  background: var(--color-camel);
-  color: var(--color-charcoal);
+
+.method-tabs button:not(:first-child) {
+  padding-left: 1.5rem;
 }
-.interaction-note {
+
+.method-tabs button:last-child {
+  border-right: 0;
+}
+
+.method-tabs button.active {
+  color: var(--color-espresso);
+}
+
+.tab-letter {
+  color: var(--color-camel);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.tab-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.tab-progress {
   position: absolute;
-  right: var(--space-gutter);
-  bottom: 2.8rem;
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.55rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-camel);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
 }
-@keyframes featured-float {
-  0%,
-  100% {
-    translate: 0 -0.4rem;
+
+.method-tabs button.active .tab-progress {
+  opacity: 1;
+  animation: method-progress 6.5s linear forwards;
+}
+
+.method-story:focus-within .tab-progress {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .method-arrows button:hover {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
   }
-  50% {
-    translate: 0 0.7rem;
+
+  .method-story:hover .tab-progress {
+    animation-play-state: paused;
   }
 }
-@media (max-width: 800px) {
-  .method-carousel {
-    min-height: 780px;
+
+@keyframes method-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
   }
-  .method-heading p:last-child,
-  .interaction-note {
+}
+
+@keyframes method-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .method-story {
+    padding-top: 6.5rem;
+  }
+
+  .method-heading p:last-child {
     display: none;
   }
-  .featured-step {
-    padding-top: 8rem;
+
+  .method-stage {
+    grid-template-columns: 1fr;
   }
-  .featured-object {
-    width: min(78vw, 26rem);
-    transform: translateY(-3rem);
+
+  .method-media {
+    min-height: 46svh;
   }
-  .featured-copy {
-    bottom: 7rem;
+
+  .method-copy {
+    gap: 2.5rem;
+    padding: 2rem 0;
   }
-  .featured-copy h1 {
-    font-size: clamp(3.2rem, 14vw, 5rem);
-  }
-  .step-detail {
-    max-width: 28rem;
-  }
-  .side-step {
-    top: 42%;
-    width: 8rem;
-    opacity: 0.7;
-  }
-  .side-left {
-    left: -5.5rem;
-  }
-  .side-right {
-    right: -5.5rem;
-  }
-  .side-step span {
+
+  .method-letter {
     display: none;
   }
+
+  .method-tabs button {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    min-height: 5rem;
+  }
+
+  .method-tabs button:not(:first-child) {
+    padding-left: 0.8rem;
+  }
+
+  .tab-title {
+    font-size: 0.58rem;
+  }
 }
-@media (max-width: 480px) {
-  .method-carousel {
-    min-height: 720px;
-  }
-  .featured-object {
-    width: 20rem;
-  }
-  .featured-copy h1 {
-    font-size: 3.25rem;
-  }
-  .step-detail {
-    display: none;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .featured-object {
-    animation: none;
-  }
-  .side-step {
-    transition: none;
+  .method-image-enter-active,
+  .method-image-leave-active,
+  .method-copy,
+  .tab-progress {
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>

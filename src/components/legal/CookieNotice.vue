@@ -26,17 +26,11 @@ function dismiss() {
 <template>
   <Transition name="notice">
     <aside v-if="visible" class="cookie-notice" aria-label="Información sobre cookies">
-      <div>
-        <p class="eyebrow">Privacidad</p>
-        <p>
-          Actualmente no utilizamos cookies analíticas ni publicitarias. Solo guardamos localmente
-          tu decisión de cerrar este aviso.
-        </p>
-      </div>
-      <div class="notice-actions">
+      <p>
+        No utilizamos cookies analíticas ni publicitarias.
         <RouterLink to="/politica-cookies">Más información</RouterLink>
-        <button type="button" @click="dismiss">Entendido</button>
-      </div>
+      </p>
+      <button type="button" @click="dismiss">Entendido</button>
     </aside>
   </Transition>
 </template>
@@ -46,77 +40,73 @@ function dismiss() {
   position: fixed;
   z-index: 50;
   right: 1rem;
-  bottom: 1rem;
-  left: 1rem;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 1rem;
   align-items: center;
-  width: min(calc(100% - 2rem), 54rem);
+  width: min(calc(100% - 2rem), 31rem);
   margin-left: auto;
-  padding: 1.25rem 1.4rem;
-  border: 1px solid #d9cbbb73;
-  background: #171513f2;
+  padding: 0.85rem 0.9rem 0.85rem 1.1rem;
+  border: 1px solid #d9cbbb66;
+  background: #171513f5;
   color: var(--color-background);
   box-shadow: 0 1.2rem 3rem #00000038;
-  backdrop-filter: blur(16px);
 }
+
 .cookie-notice p {
   margin: 0;
-  max-width: 37rem;
-  font-size: 0.76rem;
+  font-size: 0.7rem;
+  line-height: 1.45;
 }
-.cookie-notice .eyebrow {
-  margin-bottom: 0.35rem;
+
+.cookie-notice a {
   color: var(--color-camel);
-  font-size: 0.55rem;
-}
-.notice-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.notice-actions a,
-.notice-actions button {
-  padding: 0.65rem 0.9rem;
-  border: 1px solid #d9cbbb66;
-  background: transparent;
-  color: inherit;
-  font-size: 0.68rem;
-  text-decoration: none;
-  cursor: pointer;
   white-space: nowrap;
 }
-.notice-actions button {
+
+.cookie-notice button {
+  flex: 0 0 auto;
+  padding: 0.65rem 0.9rem;
+  border: 0;
   background: var(--color-background);
   color: var(--color-espresso);
+  font-size: 0.68rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 120ms var(--ease-cinematic);
 }
+
+.cookie-notice button:active {
+  transform: scale(0.97);
+}
+
 .notice-enter-active,
 .notice-leave-active {
-  transition: 0.35s var(--ease-cinematic);
+  transition:
+    opacity 220ms var(--ease-cinematic),
+    transform 260ms var(--ease-cinematic);
 }
+
 .notice-enter-from,
 .notice-leave-to {
   opacity: 0;
-  transform: translateY(1rem);
+  transform: translateY(0.75rem);
 }
+
 @media (max-width: 650px) {
   .cookie-notice {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-  .notice-actions {
-    justify-content: flex-end;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    left: 0.75rem;
+    width: auto;
   }
 }
-@media (max-width: 400px) {
-  .notice-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .notice-actions a,
-  .notice-actions button {
-    text-align: center;
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-enter-active,
+  .notice-leave-active,
+  .cookie-notice button {
+    transition: none;
   }
 }
 </style>

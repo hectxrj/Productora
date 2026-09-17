@@ -7,7 +7,11 @@ const route = useRoute()
 </script>
 <template>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
-  <SiteHeader v-if="route.name !== 'home'" :theme="route.name === 'projects' ? 'dark' : 'light'" />
+  <span class="scroll-sentinel" data-header-sentinel aria-hidden="true"></span>
+  <SiteHeader
+    :theme="['home', 'projects', 'about'].includes(String(route.name)) ? 'dark' : 'light'"
+    :scrolled-theme="['projects', 'about'].includes(String(route.name)) ? 'dark' : 'light'"
+  />
   <main id="main-content" tabindex="-1" :class="{ 'inner-page': route.name !== 'home' }">
     <slot />
   </main>

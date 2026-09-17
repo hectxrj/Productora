@@ -6,15 +6,15 @@ const services = [
   {
     title: 'Dirección creativa',
     detail: 'Concepto · Narrativa · Dirección de arte',
-    src: '/videos/studio-portrait.mp4',
+    src: '/videos/library/creative-lighting.mp4',
     image: '/images/services/creative.jpg',
     alt: 'Dirección creativa trabajando con referencias visuales',
-    position: 'center 42%',
+    position: 'center',
   },
   {
     title: 'Producción audiovisual',
     detail: 'Preproducción · Rodaje · Posproducción',
-    src: '/videos/camera-rig.mp4',
+    src: '/videos/library/studio-setup.mp4',
     image: '/images/services/production.jpg',
     alt: 'Equipo de producción preparando una cámara de cine',
     position: 'center',
@@ -22,7 +22,7 @@ const services = [
   {
     title: 'Desarrollo web y estrategia digital',
     detail: 'Diseño web · Experiencia · Contenido',
-    src: '/videos/studio-green-screen.mp4',
+    src: '/videos/sound-editing.mp4',
     image: '/images/services/digital.jpg',
     alt: 'Espacio de trabajo para diseño y creación digital',
     position: '28% center',
@@ -30,15 +30,15 @@ const services = [
   {
     title: 'Contenido para marcas y redes',
     detail: 'Campañas · Formatos sociales · Retrato',
-    src: '/videos/studio-portrait.mp4',
+    src: '/videos/library/studio-lighting.mp4',
     image: '/images/services/content.jpg',
     alt: 'Rodaje de contenido audiovisual para una marca',
-    position: '67% center',
+    position: 'center',
   },
   {
     title: 'Eventos y experiencias de marca',
     detail: 'Activaciones · Cobertura · Experiencias',
-    src: '/videos/camera-rig.mp4',
+    src: '/videos/library/film-crew.mp4',
     image: '/images/services/events.jpg',
     alt: 'Cena al aire libre preparada para una experiencia de marca',
     position: 'center 58%',
@@ -236,11 +236,6 @@ onUnmounted(() => {
   background: linear-gradient(180deg, transparent 55%, #231a1338);
   pointer-events: none;
 }
-.service-card:hover video,
-.service-card:hover img {
-  transform: scale(1.025);
-  filter: saturate(0.9) sepia(0.06) contrast(1.06);
-}
 .service-copy {
   padding-top: 1.15rem;
   border-top: 1px solid var(--color-espresso);
@@ -267,8 +262,16 @@ onUnmounted(() => {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.service-copy a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover video,
+  .service-card:hover img {
+    transform: scale(1.025);
+    filter: saturate(0.9) sepia(0.06) contrast(1.06);
+  }
+
+  .service-copy a:hover {
+    text-decoration: underline;
+  }
 }
 @media (max-width: 800px) {
   .services-intro,

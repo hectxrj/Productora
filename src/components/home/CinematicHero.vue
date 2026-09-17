@@ -1,26 +1,25 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import SiteHeader from '@/components/layout/SiteHeader.vue'
 
 const slides = [
   {
-    src: '/videos/camera-rig.mp4',
+    src: '/videos/production-set.mp4',
     label: 'Producción audiovisual',
     title: 'Historias que dejan huella.',
     note: 'Dirección · Producción · Postproducción',
   },
   {
-    src: '/videos/studio-portrait.mp4',
+    src: '/videos/portrait-camera.mp4',
     label: 'Retrato de marca',
     title: 'Una mirada para cada historia.',
     note: 'Concepto · Rodaje · Narrativa',
   },
   {
-    src: '/videos/studio-green-screen.mp4',
-    label: 'Detrás de la imagen',
+    src: '/videos/sound-editing.mp4',
+    label: 'Postproducción',
     title: 'La idea toma forma.',
-    note: 'Estudio · Equipo · Técnica',
+    note: 'Montaje · Sonido · Ritmo',
   },
 ]
 
@@ -77,11 +76,9 @@ onUnmounted(() => {
       ></video>
       <div class="hero-shade"></div>
     </div>
-    <SiteHeader theme="dark" />
     <div class="hero-copy">
       <p class="hero-kicker">{{ slides[active]?.label }}</p>
       <h1 id="hero-title">{{ slides[active]?.title }}</h1>
-      <p class="hero-signature">The Eye Code <span>·</span> Productora audiovisual</p>
     </div>
     <div class="hero-meta">
       <p>{{ slides[active]?.note }}</p>
@@ -132,8 +129,7 @@ onUnmounted(() => {
   width: min(75rem, calc(100% - var(--space-gutter) * 2));
 }
 .hero-kicker,
-.hero-meta,
-.hero-signature {
+.hero-meta {
   font-size: 0.62rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -148,13 +144,6 @@ h1 {
   letter-spacing: -0.07em;
   text-transform: uppercase;
   text-wrap: balance;
-}
-.hero-signature {
-  margin: 1.8rem 0 0;
-  opacity: 0.82;
-}
-.hero-signature span {
-  padding-inline: 0.6rem;
 }
 .hero-meta {
   position: absolute;
@@ -181,9 +170,6 @@ h1 {
   }
   .hero-copy h1 {
     animation-delay: 0.08s;
-  }
-  .hero-signature {
-    animation-delay: 0.16s;
   }
 }
 @media (max-width: 800px) {

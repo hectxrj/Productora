@@ -43,8 +43,10 @@ import { RouterLink } from 'vue-router'
 .site-footer a {
   text-decoration: none;
 }
-.site-footer a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .site-footer a:hover {
+    text-decoration: underline;
+  }
 }
 .footer-legal {
   display: flex;

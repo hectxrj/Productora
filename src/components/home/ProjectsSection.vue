@@ -114,10 +114,6 @@ const projects = [
     transform 1.1s var(--ease-cinematic),
     filter 1.1s var(--ease-cinematic);
 }
-.project-card:hover video {
-  transform: scale(1.025);
-  filter: contrast(1.05);
-}
 .project-index {
   position: absolute;
   top: 1rem;
@@ -170,6 +166,12 @@ const projects = [
   display: flex;
   gap: 2rem;
   text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover video {
+    transform: scale(1.025);
+    filter: contrast(1.05);
+  }
 }
 @media (max-width: 800px) {
   .projects-heading {

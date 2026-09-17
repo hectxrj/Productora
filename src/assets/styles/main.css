@@ -16,6 +16,25 @@ body {
   line-height: 1.6;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: var(--color-camel);
+  color: var(--color-background);
+}
+
+.scroll-sentinel {
+  position: absolute;
+  top: 2rem;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
 h1 {
   margin-block: 0 1.5rem;
   font-size: clamp(2.5rem, 7vw, 6rem);
@@ -33,6 +52,26 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+button,
+[role='button'] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 img,
@@ -97,8 +136,13 @@ html {
   text-decoration: none;
   font-weight: 500;
 }
-.pill:hover {
-  background: var(--color-beige);
+.pill:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    background: var(--color-beige);
+  }
 }
 @keyframes rise {
   from {

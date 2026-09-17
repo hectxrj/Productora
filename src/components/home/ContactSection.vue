@@ -92,8 +92,10 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
   color: var(--color-background);
   font-size: 0.85rem;
 }
-.form-toggle:hover,
-.whatsapp-link:hover {
-  background: var(--color-charcoal);
+@media (hover: hover) and (pointer: fine) {
+  .form-toggle:hover,
+  .whatsapp-link:hover {
+    background: var(--color-charcoal);
+  }
 }
 </style>

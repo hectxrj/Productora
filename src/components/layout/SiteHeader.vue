@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-withDefaults(defineProps<{ theme?: 'light' | 'dark' }>(), { theme: 'dark' })
+withDefaults(defineProps<{ theme?: 'light' | 'dark'; scrolledTheme?: 'light' | 'dark' }>(), {
+  theme: 'dark',
+  scrolledTheme: 'light',
+})
 const open = ref(false)
+const scrolled = ref(false)
 const burger = ref<HTMLButtonElement>()
 const menu = ref<HTMLElement>()
 const links: { label: string; to: string }[] = [
@@ -13,6 +17,7 @@ const links: { label: string; to: string }[] = [
   { label: 'Contacto', to: '/contacto' },
 ]
 let portrait: MediaQueryList | undefined
+let scrollObserver: IntersectionObserver | undefined
 let previousOverflow = ''
 function close() {
   open.value = false
@@ -44,15 +49,31 @@ onMounted(() => {
   portrait = matchMedia('(max-width: 800px)')
   portrait.addEventListener('change', resize)
   document.addEventListener('keydown', keyboard)
+  const sentinel = document.querySelector('[data-header-sentinel]')
+  if (sentinel) {
+    scrollObserver = new IntersectionObserver(([entry]) => {
+      scrolled.value = !entry?.isIntersecting
+    })
+    scrollObserver.observe(sentinel)
+  }
 })
 onUnmounted(() => {
   portrait?.removeEventListener('change', resize)
   document.removeEventListener('keydown', keyboard)
+  scrollObserver?.disconnect()
   document.body.style.overflow = previousOverflow
 })
 </script>
 <template>
-  <header class="topbar" :class="{ 'is-open': open, 'is-light': theme === 'light' }">
+  <header
+    class="topbar"
+    :class="{
+      'is-open': open,
+      'is-light': theme === 'light',
+      'is-scrolled': scrolled,
+      'is-scrolled-light': scrolled && scrolledTheme === 'light',
+    }"
+  >
     <RouterLink class="brand" to="/" aria-label="The Eye Code, inicio" @click="close">
       THE EYE CODE<span>PRODUCTORA AUDIOVISUAL</span>
     </RouterLink>
@@ -98,7 +119,7 @@ onUnmounted(() => {
 </template>
 <style scoped>
 .topbar {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   z-index: 10;
   display: flex;
@@ -106,11 +127,27 @@ onUnmounted(() => {
   justify-content: space-between;
   padding: clamp(1.5rem, 2.5vh, 2.5rem) var(--space-gutter);
   color: var(--color-background);
+  transition:
+    padding 220ms var(--ease-cinematic),
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
 }
 .topbar.is-light {
   color: var(--color-espresso);
-  background: #f5f0e855;
+  background: #f5f0e8eb;
   border-bottom: 1px solid #d9cbbb40;
+}
+.topbar.is-scrolled {
+  padding-block: 1rem;
+  background: #171513f0;
+  border-bottom: 1px solid #d9cbbb24;
+  backdrop-filter: blur(16px);
+}
+.topbar.is-scrolled-light {
+  color: var(--color-espresso);
+  background: #f5f0e8ed;
+  border-bottom-color: #33261f1f;
 }
 .is-light .header-cta {
   background: #79624d;
@@ -120,9 +157,17 @@ onUnmounted(() => {
   letter-spacing: 0.13em;
   font-size: 0.6rem;
 }
+.is-scrolled-light .header-cta {
+  background: #79624d;
+  color: var(--color-background);
+}
 .is-light .burger {
   border-color: #79624d55;
   background: #f5f0e840;
+}
+.is-scrolled-light .burger {
+  border-color: #79624d55;
+  background: #f5f0e8d9;
 }
 .is-light.is-open .brand,
 .is-light.is-open .burger,
@@ -151,9 +196,6 @@ onUnmounted(() => {
 .desktop-links a {
   text-decoration: none;
 }
-.desktop-links a:hover {
-  text-decoration: underline;
-}
 .desktop-links a.router-link-active {
   text-decoration: underline;
   text-underline-offset: 0.45rem;
@@ -166,6 +208,11 @@ onUnmounted(() => {
 .burger,
 .menu {
   display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .desktop-links a:hover {
+    text-decoration: underline;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .brand,

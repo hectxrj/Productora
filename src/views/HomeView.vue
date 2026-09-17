@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import CinematicHero from '@/components/home/CinematicHero.vue'
 import ManifestoSection from '@/components/home/ManifestoSection.vue'
-import CinematicLens from '@/components/home/CinematicLens.vue'
-import HomeGateway from '@/components/home/HomeGateway.vue'
+import FeaturedWork from '@/components/home/FeaturedWork.vue'
+import CameraLens from '@/components/home/CameraLens.vue'
 </script>
 
 <template>
   <CinematicHero />
   <ManifestoSection />
-  <CinematicLens />
-  <HomeGateway />
+  <FeaturedWork />
+  <CameraLens />
 </template>
