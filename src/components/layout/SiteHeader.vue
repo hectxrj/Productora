@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { RouterLink } from 'vue-router'
 withDefaults(defineProps<{ theme?: 'light' | 'dark' }>(), { theme: 'dark' })
 const open = ref(false)
 const burger = ref<HTMLButtonElement>()
 const menu = ref<HTMLElement>()
-const links = [
-  ['Proyectos', '#proyectos'],
-  ['Servicios', '#servicios'],
-  ['Método', '#metodo'],
-  ['Nosotros', '#nosotros'],
-  ['Contacto', '#contacto'],
+const links: { label: string; to: string }[] = [
+  { label: 'Proyectos', to: '/proyectos' },
+  { label: 'Servicios', to: '/servicios' },
+  { label: 'Método', to: '/metodo' },
+  { label: 'Nosotros', to: '/nosotros' },
+  { label: 'Contacto', to: '/contacto' },
 ]
 let portrait: MediaQueryList | undefined
 let previousOverflow = ''
@@ -52,13 +53,17 @@ onUnmounted(() => {
 </script>
 <template>
   <header class="topbar" :class="{ 'is-open': open, 'is-light': theme === 'light' }">
-    <a class="brand" href="#inicio" aria-label="The Eye Code, inicio" @click="close"
-      >THE EYE CODE<span>PRODUCTORA AUDIOVISUAL</span></a
-    >
+    <RouterLink class="brand" to="/" aria-label="The Eye Code, inicio" @click="close">
+      THE EYE CODE<span>PRODUCTORA AUDIOVISUAL</span>
+    </RouterLink>
     <nav class="desktop-links" aria-label="Principal">
-      <a v-for="[label, href] in links" :key="label" :href="href">{{ label }}</a>
+      <RouterLink v-for="link in links" :key="link.label" :to="link.to">
+        {{ link.label }}
+      </RouterLink>
     </nav>
-    <a class="pill header-cta" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+    <RouterLink class="pill header-cta" to="/contacto"
+      >Hablemos <span aria-hidden="true">↗</span></RouterLink
+    >
     <button
       ref="burger"
       class="burger"
@@ -79,13 +84,13 @@ onUnmounted(() => {
       :inert="!open"
     >
       <p class="eyebrow">Una misma mirada</p>
-      <a
-        v-for="([label, href], index) in links"
-        :key="label"
-        :href="href"
+      <RouterLink
+        v-for="(link, index) in links"
+        :key="link.label"
+        :to="link.to"
         :style="{ '--order': index }"
         @click="close"
-        >{{ label }} <span aria-hidden="true">↗</span></a
+        >{{ link.label }} <span aria-hidden="true">↗</span></RouterLink
       >
       <p class="menu-note">Estrategia. Estética. Resultado.</p>
     </nav>
@@ -148,6 +153,10 @@ onUnmounted(() => {
 }
 .desktop-links a:hover {
   text-decoration: underline;
+}
+.desktop-links a.router-link-active {
+  text-decoration: underline;
+  text-underline-offset: 0.45rem;
 }
 .header-cta {
   font-size: 0.75rem;

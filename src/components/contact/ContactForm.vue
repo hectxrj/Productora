@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { RouterLink } from 'vue-router'
 
 const fields = reactive({
   fullName: '',
@@ -96,13 +97,14 @@ const fields = reactive({
         name="privacy"
         type="checkbox"
         required
-        disabled
         aria-describedby="privacy-status"
       />
-      <label for="contact-privacy">He leído la política de privacidad. *</label>
+      <label for="contact-privacy">
+        He leído la <RouterLink to="/politica-privacidad">política de privacidad</RouterLink>. *
+      </label>
     </div>
     <p id="privacy-status" class="privacy-note">
-      La política de privacidad estará disponible antes de activar el formulario.
+      Debes aceptar la política de privacidad antes de enviar el formulario.
     </p>
     <div class="form-footer">
       <button class="pill submit-button" type="submit" disabled aria-describedby="form-status">

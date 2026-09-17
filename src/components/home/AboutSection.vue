@@ -1,6 +1,6 @@
 <template>
   <section id="nosotros" class="home-section about-section container" aria-labelledby="about-title">
-    <p class="eyebrow">04 / Nosotros</p>
+    <p class="eyebrow">Nosotros</p>
     <div>
       <h2 id="about-title" class="section-title">
         Una mirada propia.<br /><em>Un equipo para cada historia.</em>

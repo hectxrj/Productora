@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { RouterLink } from 'vue-router'
 import SiteHeader from '@/components/layout/SiteHeader.vue'
 
 const slides = [
@@ -24,9 +25,7 @@ const slides = [
 ]
 
 const active = ref(0)
-const paused = ref(false)
 const videos: HTMLVideoElement[] = []
-let interval: ReturnType<typeof setInterval> | undefined
 let motion: MediaQueryList | undefined
 
 function setVideoRef(element: HTMLVideoElement | null, index: number) {
@@ -35,39 +34,28 @@ function setVideoRef(element: HTMLVideoElement | null, index: number) {
 async function syncVideos() {
   await nextTick()
   videos.forEach((video, index) => {
-    if (index === active.value && !paused.value && !motion?.matches) void video.play()
+    if (index === active.value && !motion?.matches) void video.play()
     else video.pause()
   })
 }
-function start() {
-  clearInterval(interval)
-  if (paused.value || motion?.matches) return
-  interval = setInterval(() => {
-    if (!document.hidden) active.value = (active.value + 1) % slides.length
-  }, 8000)
-}
-function selectSlide(index: number) {
-  active.value = index
-  start()
-}
-function togglePause() {
-  paused.value = !paused.value
-  start()
-  void syncVideos()
+function nextSlide(index: number) {
+  if (index === active.value && !motion?.matches) active.value = (active.value + 1) % slides.length
 }
 function syncMotion() {
-  paused.value = motion?.matches ?? false
-  start()
   void syncVideos()
 }
-watch(active, syncVideos)
+watch(active, async (current, previous) => {
+  await nextTick()
+  if (previous !== current && videos[previous]) videos[previous].currentTime = 0
+  if (videos[current]) videos[current].currentTime = 0
+  await syncVideos()
+})
 onMounted(() => {
   motion = matchMedia('(prefers-reduced-motion: reduce)')
   motion.addEventListener('change', syncMotion)
   syncMotion()
 })
 onUnmounted(() => {
-  clearInterval(interval)
   videos.forEach((video) => video.pause())
   motion?.removeEventListener('change', syncMotion)
 })
@@ -83,9 +71,9 @@ onUnmounted(() => {
         :class="{ active: active === index }"
         :src="slide.src"
         muted
-        loop
         playsinline
         preload="metadata"
+        @ended="nextSlide(index)"
       ></video>
       <div class="hero-shade"></div>
     </div>
@@ -96,29 +84,8 @@ onUnmounted(() => {
       <p class="hero-signature">The Eye Code <span>·</span> Productora audiovisual</p>
     </div>
     <div class="hero-meta">
-      <div class="hero-sequence" aria-label="Escenas del hero">
-        <button
-          v-for="(slide, index) in slides"
-          :key="slide.src"
-          type="button"
-          :class="{ active: active === index }"
-          :aria-label="`Mostrar escena ${index + 1}: ${slide.label}`"
-          :aria-pressed="active === index"
-          @click="selectSlide(index)"
-        >
-          {{ String(index + 1).padStart(2, '0') }}
-        </button>
-        <button
-          class="pause"
-          type="button"
-          :aria-label="paused ? 'Reanudar vídeos' : 'Pausar vídeos'"
-          @click="togglePause"
-        >
-          {{ paused ? '▷' : 'Ⅱ' }}
-        </button>
-      </div>
       <p>{{ slides[active]?.note }}</p>
-      <a href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
+      <RouterLink to="/proyectos">Ver proyectos <span aria-hidden="true">↗</span></RouterLink>
     </div>
   </section>
 </template>
@@ -195,41 +162,18 @@ h1 {
   right: var(--space-gutter);
   bottom: 2.2rem;
   left: var(--space-gutter);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: space-between;
   align-items: end;
   gap: 2rem;
 }
 .hero-meta > p {
   margin: 0;
-  text-align: center;
 }
 .hero-meta > a {
-  justify-self: end;
   display: flex;
   gap: 1.5rem;
   text-decoration: none;
-}
-.hero-sequence {
-  display: flex;
-  align-items: center;
-}
-.hero-sequence button {
-  min-width: 2.8rem;
-  min-height: 2.8rem;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: transparent;
-  color: inherit;
-  font-size: 0.62rem;
-  cursor: pointer;
-}
-.hero-sequence button.active {
-  border-color: currentColor;
-}
-.hero-sequence .pause {
-  margin-left: 0.7rem;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy > * {
@@ -256,16 +200,12 @@ h1 {
     font-size: clamp(3.25rem, 15vw, 5.8rem);
   }
   .hero-meta {
-    grid-template-columns: 1fr auto;
+    align-items: flex-start;
+    flex-direction: column;
     gap: 0.5rem 1rem;
   }
-  .hero-meta > p {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    text-align: left;
-  }
   .hero-meta > a {
-    align-self: center;
+    align-self: flex-end;
   }
 }
 </style>

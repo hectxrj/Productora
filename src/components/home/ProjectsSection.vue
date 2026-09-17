@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 const projects = [
   {
     number: '01',
@@ -53,7 +54,9 @@ const projects = [
 
     <div class="archive-line container">
       <span>The Eye Code / Bilbao</span>
-      <a href="#contacto">Cuéntanos tu proyecto <span aria-hidden="true">→</span></a>
+      <RouterLink to="/contacto"
+        >Cuéntanos tu proyecto <span aria-hidden="true">→</span></RouterLink
+      >
     </div>
   </section>
 </template>

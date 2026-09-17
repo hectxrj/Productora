@@ -5,6 +5,7 @@ import router from '@/router'
 
 describe('Application navigation', () => {
   beforeEach(() => {
+    localStorage.clear()
     vi.stubGlobal('scrollTo', vi.fn())
     vi.stubGlobal(
       'matchMedia',
@@ -43,6 +44,19 @@ describe('Application navigation', () => {
     await flushPromises()
     expect(wrapper.get('.burger').attributes('aria-expanded')).toBe('false')
     expect(document.body.style.overflow).not.toBe('hidden')
+    wrapper.unmount()
+  })
+
+  it('renders a dedicated services page', async () => {
+    await router.push('/servicios')
+    const wrapper = mount(App, { global: { plugins: [router] } })
+    await flushPromises()
+    expect(router.currentRoute.value.name).toBe('services')
+    expect(wrapper.get('#services-title').text()).toContain('Lo imaginamos')
+    expect(document.title).toBe('Servicios · The Eye Code')
+    expect(wrapper.get('.desktop-links a[href="/servicios"]').classes()).toContain(
+      'router-link-active',
+    )
     wrapper.unmount()
   })
 

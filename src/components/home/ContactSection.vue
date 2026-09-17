@@ -2,7 +2,8 @@
 import { ref, nextTick } from 'vue'
 import ContactForm from '@/components/contact/ContactForm.vue'
 
-const formOpen = ref(false)
+const props = withDefaults(defineProps<{ initiallyOpen?: boolean }>(), { initiallyOpen: false })
+const formOpen = ref(props.initiallyOpen)
 const formContainer = ref<HTMLElement>()
 async function toggleForm() {
   formOpen.value = !formOpen.value
@@ -16,7 +17,7 @@ async function toggleForm() {
   }
 }
 
-const whatsappNumber = '+34630146297'
+const whatsappNumber = '34630146297'
 const message = 'Hola, me gustaría hablar sobre un proyecto.'
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
 </script>
@@ -24,7 +25,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
 <template>
   <section id="contacto" class="home-section contact-section" aria-labelledby="contact-title">
     <div class="container">
-      <p class="eyebrow">05 / El siguiente paso</p>
+      <p class="eyebrow">El siguiente paso</p>
       <h2 id="contact-title" class="section-title">
         ¿Tienes un proyecto en mente?<br /><em>Hablemos.</em>
       </h2>
