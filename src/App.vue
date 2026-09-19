@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
+import { SpeedInsights } from '@vercel/speed-insights/vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 </script>
 
 <template>
+  <SpeedInsights />
   <DefaultLayout>
     <RouterView v-slot="{ Component, route }">
       <Transition name="page" mode="out-in">
