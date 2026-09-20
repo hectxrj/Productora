@@ -2,4 +2,4 @@
 import ContactSection from '@/components/home/ContactSection.vue'
 </script>
 
-<template><ContactSection initially-open /></template>
+<template><ContactSection initially-open page /></template>

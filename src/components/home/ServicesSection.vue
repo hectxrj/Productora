@@ -14,7 +14,7 @@ const services = [
   {
     title: 'Producción audiovisual',
     detail: 'Preproducción · Rodaje · Posproducción',
-    src: '/videos/library/studio-setup.mp4',
+    src: '/videos/produccion_audiovisal.mp4',
     image: '/images/services/production.jpg',
     alt: 'Equipo de producción preparando una cámara de cine',
     position: 'center',
@@ -22,7 +22,7 @@ const services = [
   {
     title: 'Desarrollo web y estrategia digital',
     detail: 'Diseño web · Experiencia · Contenido',
-    src: '/videos/sound-editing.mp4',
+    src: '/videos/service_web.mp4',
     image: '/images/services/digital.jpg',
     alt: 'Espacio de trabajo para diseño y creación digital',
     position: '28% center',
@@ -30,7 +30,7 @@ const services = [
   {
     title: 'Contenido para marcas y redes',
     detail: 'Campañas · Formatos sociales · Retrato',
-    src: '/videos/library/studio-lighting.mp4',
+    src: '/videos/studio-green-screen.mp4',
     image: '/images/services/content.jpg',
     alt: 'Rodaje de contenido audiovisual para una marca',
     position: 'center',
@@ -38,7 +38,7 @@ const services = [
   {
     title: 'Eventos y experiencias de marca',
     detail: 'Activaciones · Cobertura · Experiencias',
-    src: '/videos/library/film-crew.mp4',
+    src: '/videos/experencia_marcas.mp4',
     image: '/images/services/events.jpg',
     alt: 'Cena al aire libre preparada para una experiencia de marca',
     position: 'center 58%',
