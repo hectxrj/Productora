@@ -111,7 +111,26 @@ onUnmounted(() => {
       <header class="services-intro">
         <div>
           <p class="eyebrow">Servicios</p>
-          <h1 id="services-title">Lo imaginamos. <em>Lo hacemos.</em></h1>
+          <h1 id="services-title" class="animated-title" aria-label="Lo imaginamos. Lo hacemos.">
+            <span class="title-part" aria-hidden="true">
+              <span
+                v-for="(letter, index) in 'Lo imaginamos.'.split('')"
+                :key="`intro-${index}`"
+                class="title-letter"
+                :style="{ '--letter-index': index }"
+                >{{ letter }}</span
+              >
+            </span>
+            <em class="title-part" aria-hidden="true">
+              <span
+                v-for="(letter, index) in 'Lo hacemos.'.split('')"
+                :key="`accent-${index}`"
+                class="title-letter"
+                :style="{ '--letter-index': index + 14 }"
+                >{{ letter }}</span
+              >
+            </em>
+          </h1>
         </div>
         <p>
           Ideas, imágenes y experiencias para marcas y personas que creen en el poder de lo
@@ -181,8 +200,33 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 .services-intro h1 em {
-  color: var(--color-camel);
+  color: #a77c55;
   font-weight: 400;
+}
+.animated-title .title-part {
+  display: inline-block;
+}
+.animated-title .title-part + .title-part {
+  margin-left: 0.2em;
+}
+.animated-title .title-letter {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  transform: translateY(0.22em) rotateX(90deg);
+  transform-origin: 50% 70%;
+  transform-style: preserve-3d;
+  filter: blur(8px);
+  animation: title-letter-reveal 680ms var(--ease-cinematic) forwards;
+  animation-delay: calc(100ms + var(--letter-index) * 65ms);
+  will-change: transform, opacity, filter;
+}
+@keyframes title-letter-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+    filter: blur(0);
+  }
 }
 .services-intro > p {
   max-width: 20rem;
@@ -233,7 +277,7 @@ onUnmounted(() => {
   opacity: 1;
 }
 .media-shade {
-  background: linear-gradient(180deg, transparent 55%, #231a1338);
+  background: linear-gradient(180deg, transparent 55%, #00000038);
   pointer-events: none;
 }
 .service-copy {
@@ -291,6 +335,14 @@ onUnmounted(() => {
   .service-media,
   .featured .service-media {
     aspect-ratio: 4 / 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated-title .title-letter {
+    opacity: 1;
+    animation: none;
+    filter: none;
+    transform: none;
   }
 }
 </style>

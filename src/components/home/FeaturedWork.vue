@@ -80,7 +80,7 @@ onBeforeUnmount(() => videos.forEach((video) => video.pause()))
         @focusout="stop(index)"
       >
         <RouterLink to="/proyectos" :aria-label="`Ver proyecto: ${project.title}`">
-          <div class="work-media">
+          <div class="work-media" data-clapper>
             <img :src="project.image" :alt="project.alt" :loading="index ? 'lazy' : 'eager'" />
             <video
               :ref="(element) => setVideo(element as HTMLVideoElement | null, index)"

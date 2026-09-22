@@ -61,7 +61,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="inicio" class="film-hero" aria-labelledby="hero-title">
+  <section id="inicio" class="film-hero" aria-labelledby="hero-title" data-clapper>
     <div class="hero-media" aria-hidden="true">
       <video
         v-for="(slide, index) in slides"
@@ -76,11 +76,11 @@ onUnmounted(() => {
       ></video>
       <div class="hero-shade"></div>
     </div>
-    <div class="hero-copy">
+    <div class="hero-copy" data-clapper-ignore>
       <p class="hero-kicker">{{ slides[active]?.label }}</p>
       <h1 id="hero-title">{{ slides[active]?.title }}</h1>
     </div>
-    <div class="hero-meta">
+    <div class="hero-meta" data-clapper-ignore>
       <p>{{ slides[active]?.note }}</p>
       <RouterLink to="/proyectos">Ver proyectos <span aria-hidden="true">↗</span></RouterLink>
     </div>

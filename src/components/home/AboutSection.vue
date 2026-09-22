@@ -1,152 +1,153 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 
-const scrollArea = ref<HTMLElement>()
-const progress = ref(0)
-let frame = 0
-
-const dissolveRadius = computed(() => progress.value * 80)
-const saioaOpacity = computed(() => Math.max(0, 1 - progress.value * 3.2))
-const manifestoOpacity = computed(() => Math.max(0, 1 - Math.abs(progress.value - 0.5) * 5.5))
-const hectorOpacity = computed(() => Math.max(0, Math.min(1, (progress.value - 0.62) * 3.2)))
-const backSaturation = computed(() => Math.max(0.15, Math.min(1, progress.value * 1.35)))
-const backBrightness = computed(() => 0.42 + progress.value * 0.4)
-const edgeOpacity = computed(() => (progress.value > 0.05 && progress.value < 0.95 ? 0.65 : 0))
-
-function updateProgress() {
-  frame = 0
-  const element = scrollArea.value
-  if (!element) return
-  const rect = element.getBoundingClientRect()
-  const distance = element.offsetHeight - window.innerHeight
-  progress.value = Math.max(0, Math.min(1, -rect.top / Math.max(1, distance)))
+type Profile = {
+  id: string
+  name: string
+  firstName: string
+  role: string
+  image: string
+  position: string
+  biography: string
+  quote: string
 }
 
-function requestProgressUpdate() {
-  if (!frame) frame = requestAnimationFrame(updateProgress)
+const profiles: Profile[] = [
+  {
+    id: 'saioa',
+    name: 'Saioa Martín',
+    firstName: 'Saioa',
+    role: 'CEO · Dirección creativa · Producción audiovisual',
+    image: '/images/projects/saioa.jpg',
+    position: '50% 23%',
+    biography:
+      'Me mueve el poder de las historias, la estética y las personas con algo que decir. Dirijo, produzco y acompaño proyectos que buscan algo más que visibilidad: buscan una identidad real. Creo en el talento que aún no ha tenido su oportunidad y en el audiovisual como herramienta para abrir caminos.',
+    quote: 'Cada proyecto tiene algo único; mi trabajo es hacerlo visible.',
+  },
+  {
+    id: 'hector',
+    name: 'Héctor Hernández',
+    firstName: 'Héctor',
+    role: 'Desarrollo web · Tecnología · Producción digital',
+    image: '/images/projects/hector.JPG',
+    position: '50% 30%',
+    biography:
+      'Me encargo de que las ideas funcionen. Desarrollo, implemento y doy soporte técnico a los proyectos de The Eye Code, creando soluciones digitales que conecten con la visión creativa y la hagan realidad.',
+    quote: 'Detrás de cada historia hay una estructura que la sostiene.',
+  },
+]
+
+const activeIndex = ref(0)
+const activeProfile = computed(() => profiles[activeIndex.value]!)
+const carousel = ref<HTMLElement>()
+let pointerFrame = 0
+
+function updatePointer(event: PointerEvent) {
+  if (event.pointerType === 'touch') return
+  cancelAnimationFrame(pointerFrame)
+  pointerFrame = requestAnimationFrame(() => {
+    const element = carousel.value
+    if (!element) return
+    const rect = element.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - 0.5
+    const y = (event.clientY - rect.top) / rect.height - 0.5
+    element.style.setProperty('--pointer-x', `${x * -1.2}rem`)
+    element.style.setProperty('--pointer-y', `${y * -0.8}rem`)
+  })
 }
 
-onMounted(() => {
-  updateProgress()
-  window.addEventListener('scroll', requestProgressUpdate, { passive: true })
-  window.addEventListener('resize', requestProgressUpdate)
-})
+function resetPointer() {
+  carousel.value?.style.setProperty('--pointer-x', '0rem')
+  carousel.value?.style.setProperty('--pointer-y', '0rem')
+}
 
-onUnmounted(() => {
-  window.removeEventListener('scroll', requestProgressUpdate)
-  window.removeEventListener('resize', requestProgressUpdate)
-  cancelAnimationFrame(frame)
-})
+onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
 </script>
 
 <template>
-  <section id="nosotros" class="about-story" aria-labelledby="about-title">
-    <div ref="scrollArea" class="about-scroll">
-      <div class="about-sticky">
-        <svg
-          class="portrait-transition"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="xMidYMid slice"
-          role="img"
-          aria-label="Saioa Martín y Héctor Hernández, fundadores de The Eye Code"
-        >
-          <defs>
-            <filter id="dissolve-noise" x="-30%" y="-30%" width="160%" height="160%">
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.045 0.08"
-                numOctaves="3"
-                seed="17"
-                result="noise"
-              />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" />
-            </filter>
-            <mask
-              id="portrait-dissolve"
-              maskUnits="userSpaceOnUse"
-              x="0"
-              y="0"
-              width="100"
-              height="100"
+  <section
+    id="nosotros"
+    ref="carousel"
+    class="about-carousel"
+    aria-labelledby="about-title"
+    @pointermove="updatePointer"
+    @pointerleave="resetPointer"
+  >
+    <div class="portrait-stack" aria-hidden="true">
+      <div
+        v-for="(profile, index) in profiles"
+        :key="profile.id"
+        class="portrait-frame"
+        :class="{ 'portrait-frame--active': activeIndex === index }"
+      >
+        <img
+          class="portrait"
+          :src="profile.image"
+          alt=""
+          :style="{ objectPosition: profile.position }"
+          :fetchpriority="index === 0 ? 'high' : 'auto'"
+        />
+      </div>
+    </div>
+    <div class="portrait-shade" aria-hidden="true"></div>
+
+    <div class="about-content container">
+      <header class="about-intro">
+        <div>
+          <p class="eyebrow">Nosotros</p>
+          <h1 id="about-title" class="animated-title" aria-label="Dos miradas. Una forma de crear.">
+            <span class="title-line" aria-hidden="true">
+              <span
+                v-for="(letter, index) in 'Dos miradas.'.split('')"
+                :key="`line-one-${index}`"
+                class="title-letter"
+                :style="{ '--letter-index': index }"
+                >{{ letter }}</span
+              >
+            </span>
+            <span class="title-line" aria-hidden="true">
+              <span
+                v-for="(letter, index) in 'Una forma de crear.'.split('')"
+                :key="`line-two-${index}`"
+                class="title-letter"
+                :style="{ '--letter-index': index + 12 }"
+                >{{ letter }}</span
+              >
+            </span>
+          </h1>
+        </div>
+      </header>
+
+      <div class="about-bottom">
+        <div :key="activeProfile.id" class="profile-copy" aria-live="polite">
+          <p class="profile-role">{{ activeProfile.role }}</p>
+          <p class="profile-biography">{{ activeProfile.biography }}</p>
+          <blockquote>«{{ activeProfile.quote }}»</blockquote>
+        </div>
+
+        <div class="profile-controls">
+          <div class="profile-picker" aria-label="Seleccionar integrante del equipo">
+            <button
+              v-for="(profile, index) in profiles"
+              :key="profile.id"
+              class="profile-option"
+              :class="{ 'profile-option--active': activeIndex === index }"
+              type="button"
+              :aria-label="`Mostrar a ${profile.name}`"
+              :aria-pressed="activeIndex === index"
+              @click="activeIndex = index"
             >
-              <rect width="100" height="100" fill="white" />
-              <circle
-                cx="50"
-                cy="48"
-                :r="dissolveRadius"
-                fill="black"
-                filter="url(#dissolve-noise)"
-              />
-            </mask>
-            <linearGradient id="portrait-shade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#171310" stop-opacity="0.12" />
-              <stop offset="0.62" stop-color="#171310" stop-opacity="0.2" />
-              <stop offset="1" stop-color="#100d0b" stop-opacity="0.88" />
-            </linearGradient>
-          </defs>
+              <span class="active-mark" aria-hidden="true"></span>
+              <span class="profile-thumbnail">
+                <img :src="profile.image" alt="" :style="{ objectPosition: profile.position }" />
+              </span>
+              <span>{{ profile.firstName }}</span>
+            </button>
+          </div>
 
-          <image
-            href="/images/projects/hector.JPG"
-            width="100"
-            height="100"
-            preserveAspectRatio="xMidYMid slice"
-            :style="{
-              filter: `saturate(${backSaturation}) brightness(${backBrightness}) contrast(1.08)`,
-            }"
-          />
-          <image
-            href="/images/projects/saioa.jpg"
-            width="100"
-            height="124"
-            y="-15"
-            preserveAspectRatio="xMidYMin slice"
-            mask="url(#portrait-dissolve)"
-            class="portrait-front portrait-front--saioa"
-          />
-          <circle
-            class="dissolve-edge"
-            cx="50"
-            cy="48"
-            :r="dissolveRadius"
-            :opacity="edgeOpacity"
-            filter="url(#dissolve-noise)"
-          />
-          <rect width="100" height="100" fill="url(#portrait-shade)" />
-        </svg>
-
-        <div class="about-frame" aria-hidden="true"></div>
-
-        <div class="story-panel story-saioa" :style="{ opacity: saioaOpacity }">
-          <h1 id="about-title">Saioa<br />Martín</h1>
-          <p class="profile-role">CEO · Dirección creativa<br />Producción audiovisual</p>
-          <span class="profile-bio">
-            Me mueve el poder de las historias, la estética y las personas con algo que decir.
-            Dirijo, produzco y acompaño proyectos que buscan algo más que visibilidad: buscan una
-            identidad real. Creo en el talento que aún no ha tenido su oportunidad y en el
-            audiovisual como herramienta para abrir caminos.
-          </span>
-          <blockquote>«Cada proyecto tiene algo único; mi trabajo es hacerlo visible.»</blockquote>
-        </div>
-
-        <div class="story-panel story-manifesto" :style="{ opacity: manifestoOpacity }">
-          <p>Dos perspectivas · Una misma dirección</p>
-          <h2>Las ideas también necesitan <em>personas.</em></h2>
-          <span>The Eye Code nace de dos miradas complementarias: creatividad y tecnología.</span>
-        </div>
-
-        <div class="story-panel story-hector" :style="{ opacity: hectorOpacity }">
-          <h2>Héctor<br />Hernández</h2>
-          <p class="profile-role">Desarrollo web · Tecnología<br />Producción digital</p>
-          <span class="profile-bio">
-            Me encargo de que las ideas funcionen. Desarrollo, implemento y doy soporte técnico a
-            los proyectos de The Eye Code, creando soluciones digitales que conecten con la visión
-            creativa y la hagan realidad.
-          </span>
-          <blockquote>«Detrás de cada historia hay una estructura que la sostiene.»</blockquote>
-        </div>
-
-        <div class="scroll-progress" aria-hidden="true">
-          <span :style="{ transform: `scaleX(${progress})` }"></span>
+          <div class="profile-meta">
+            <p :key="activeProfile.name" class="profile-name">{{ activeProfile.name }}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -154,216 +155,324 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.about-story {
+.about-carousel {
+  --pointer-x: 0rem;
+  --pointer-y: 0rem;
   position: relative;
-  color: #f5eee6;
-  background: #171310;
-}
-.about-scroll {
-  height: 300svh;
-}
-.about-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  min-height: 100svh;
   overflow: hidden;
-  background: #171310;
+  isolation: isolate;
+  background: #0b0b0b;
+  color: var(--color-ivory);
 }
-.portrait-transition {
+.portrait-stack,
+.portrait-shade {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
 }
-.portrait-transition image {
-  transform-origin: center;
-  transition: filter 120ms linear;
-}
-.portrait-front {
-  filter: saturate(0.72) brightness(0.76) contrast(1.06);
-}
-.dissolve-edge {
-  fill: none;
-  stroke: #d5b18f;
-  stroke-width: 0.22;
-  transition: opacity 180ms ease;
-}
-.about-frame {
+.portrait-frame {
   position: absolute;
-  inset: clamp(7.3rem, 11vw, 9.5rem) var(--space-gutter) auto;
-  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 700ms ease-out;
+}
+.portrait-frame--active {
+  opacity: 1;
+}
+.portrait {
+  position: absolute;
+  inset: -2.5%;
+  width: 105%;
+  height: 105%;
+  object-fit: cover;
+  filter: saturate(0.82) contrast(1.03);
+  animation: portrait-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.portrait-shade {
+  background:
+    linear-gradient(90deg, rgb(5 5 5 / 64%) 0%, rgb(5 5 5 / 18%) 58%, rgb(5 5 5 / 38%) 100%),
+    linear-gradient(180deg, rgb(5 5 5 / 42%) 0%, transparent 38%, rgb(5 5 5 / 78%) 100%);
+}
+.about-content {
+  position: relative;
+  z-index: 1;
   display: flex;
+  min-height: 100svh;
+  flex-direction: column;
   justify-content: space-between;
-  color: #f5eee6ba;
-  font-size: 0.58rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  padding-top: clamp(7.8rem, 14vh, 10.5rem);
+  padding-bottom: clamp(1.5rem, 4vh, 3rem);
 }
-.story-panel {
-  position: absolute;
-  z-index: 2;
-  max-width: min(38rem, calc(100% - var(--space-gutter) * 2));
-  pointer-events: none;
-  transition: opacity 80ms linear;
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem);
+  gap: 3rem;
+  align-items: start;
 }
-.story-panel > p {
-  margin: 1.35rem 0 1.7rem;
-  color: #d6c5b4;
-  font-size: 0.61rem;
-  letter-spacing: 0.22em;
+.about-intro .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+.about-intro h1 {
+  max-width: 55rem;
+  margin: 0;
+  font: 400 clamp(3.5rem, 7.2vw, 7.5rem) / 0.82 var(--font-display);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.animated-title .title-line {
+  display: block;
+  width: fit-content;
+}
+.animated-title .title-letter {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  transform: translateY(0.22em) rotateX(90deg);
+  transform-origin: 50% 70%;
+  transform-style: preserve-3d;
+  filter: blur(8px);
+  animation: title-letter-reveal 680ms var(--ease-cinematic) forwards;
+  animation-delay: calc(100ms + var(--letter-index) * 65ms);
+  will-change: transform, opacity, filter;
+}
+@keyframes title-letter-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+    filter: blur(0);
+  }
+}
+.about-lead {
+  max-width: 23rem;
+  margin: 1.8rem 0 0;
+  color: rgb(245 240 232 / 82%);
+  font-size: clamp(0.8rem, 1vw, 0.96rem);
+  line-height: 1.7;
+}
+.about-bottom {
+  display: grid;
+  grid-template-columns: minmax(18rem, 32rem) minmax(24rem, 1fr);
+  gap: clamp(2rem, 7vw, 8rem);
+  align-items: end;
+}
+.profile-copy {
+  animation: copy-in 500ms var(--ease-cinematic) both;
+}
+.profile-role {
+  margin: 0 0 1rem;
+  color: var(--color-beige);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   line-height: 1.6;
   text-transform: uppercase;
 }
-.story-panel h1,
-.story-panel h2 {
-  position: relative;
-  width: fit-content;
+.profile-biography {
   margin: 0;
-  color: #f5eee6;
-  font: 400 clamp(3.2rem, 5.6vw, 5rem) / 0.72 var(--font-display);
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  text-transform: uppercase;
-}
-.story-panel h2 em {
-  color: #c49a73;
-  font-weight: 400;
-}
-.story-panel blockquote,
-.story-panel > span {
-  display: block;
-  max-width: 28rem;
-  margin: 1.8rem 0 0;
-  color: #e1d6ca;
-  font: italic 400 clamp(1.2rem, 2vw, 1.7rem) / 1.25 var(--font-display);
-}
-.story-panel .profile-bio {
-  max-width: 25rem;
-  margin-top: 0;
-  color: #d2c8bd;
-  font-family: var(--font-body);
-  font-size: clamp(0.74rem, 0.85vw, 0.86rem);
-  font-style: normal;
+  color: rgb(245 240 232 / 82%);
+  font-size: clamp(0.76rem, 0.9vw, 0.9rem);
   line-height: 1.65;
 }
-.story-saioa {
-  width: min(31rem, calc(100% - var(--space-gutter) * 2));
-  bottom: clamp(4rem, 8vw, 7rem);
-  left: var(--space-gutter);
+.profile-copy blockquote {
+  margin: 1.1rem 0 0;
+  color: var(--color-ivory);
+  font: italic 400 clamp(1.05rem, 1.6vw, 1.4rem) / 1.25 var(--font-display);
 }
-.story-manifesto {
-  top: 50%;
-  left: 50%;
-  width: min(52rem, calc(100% - var(--space-gutter) * 2));
-  max-width: none;
-  text-align: center;
-  transform: translate(-50%, -50%);
+.profile-controls {
+  min-width: 0;
 }
-.story-manifesto h2 {
-  margin-inline: auto;
-  font-size: clamp(3.8rem, 8vw, 7.5rem);
-  text-transform: none;
+.profile-picker {
+  display: flex;
+  gap: 0.85rem;
+  align-items: end;
+  margin-bottom: 1.25rem;
 }
-.story-manifesto > span {
-  margin-inline: auto;
-  font-family: var(--font-body);
-  font-size: clamp(0.78rem, 1.2vw, 0.96rem);
-  font-style: normal;
-  line-height: 1.7;
+.profile-option {
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(245 240 232 / 62%);
+  cursor: pointer;
+  font-size: 0.65rem;
+  gap: 0.45rem;
+  justify-items: center;
+  transition: color 250ms ease;
 }
-.story-hector {
-  width: min(31rem, calc(100% - var(--space-gutter) * 2));
-  right: var(--space-gutter);
-  bottom: clamp(4rem, 8vw, 7rem);
-  text-align: right;
+.profile-option--active {
+  color: var(--color-ivory);
 }
-.story-hector h2 {
-  margin-left: auto;
+.active-mark {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--color-ivory);
+  opacity: 0;
+  transition: opacity 250ms ease;
 }
-.story-hector blockquote {
-  margin-left: auto;
+.profile-option--active .active-mark {
+  opacity: 1;
 }
-.story-hector .profile-bio {
-  margin-left: auto;
-}
-.scroll-progress {
-  position: absolute;
-  right: var(--space-gutter);
-  bottom: 2rem;
-  left: var(--space-gutter);
-  z-index: 2;
-  height: 1px;
+.profile-thumbnail {
+  width: 3.5rem;
+  height: 3.5rem;
   overflow: hidden;
-  background: #f5eee633;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition:
+    border-color 250ms ease,
+    transform 350ms var(--ease-cinematic);
 }
-.scroll-progress span {
-  display: block;
+.profile-thumbnail img {
   width: 100%;
   height: 100%;
-  background: #d5b18f;
-  transform-origin: left;
+  object-fit: cover;
 }
-@media (max-width: 700px) {
-  .about-story {
-    height: auto;
+.profile-option--active .profile-thumbnail {
+  border-color: var(--color-ivory);
+  transform: translateY(-0.2rem);
+}
+.profile-meta {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 2rem;
+  align-items: center;
+  padding-top: 1rem;
+  font-size: 0.72rem;
+}
+.profile-meta p {
+  margin: 0;
+}
+.profile-meta span {
+  color: rgb(245 240 232 / 60%);
+}
+.profile-meta a {
+  text-decoration: none;
+}
+.profile-name {
+  animation: copy-in 500ms var(--ease-cinematic) both;
+  font-weight: 600;
+}
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3rem);
   }
-  .about-scroll {
-    height: 250svh;
+}
+@keyframes portrait-drift {
+  from {
+    transform: translate3d(calc(var(--pointer-x) - 0.45rem), calc(var(--pointer-y) - 0.2rem), 0)
+      scale(1.025);
   }
-  .about-frame {
-    top: 6.6rem;
+  to {
+    transform: translate3d(calc(var(--pointer-x) + 0.45rem), calc(var(--pointer-y) + 0.2rem), 0)
+      scale(1.065);
   }
-  .about-frame span:last-child {
+}
+@media (hover: hover) and (pointer: fine) {
+  .profile-option:hover {
+    color: var(--color-ivory);
+  }
+  .profile-option:hover .profile-thumbnail {
+    transform: translateY(-0.2rem);
+  }
+  .profile-meta a:hover {
+    color: var(--color-beige);
+  }
+}
+@media (min-width: 801px) {
+  .portrait-frame {
+    right: 0;
+    left: auto;
+    width: 70%;
+  }
+  .portrait {
+    object-fit: contain;
+    object-position: center !important;
+  }
+}
+@media (max-width: 800px) {
+  .portrait-shade {
+    background: linear-gradient(
+      180deg,
+      rgb(5 5 5 / 52%) 0%,
+      rgb(5 5 5 / 12%) 38%,
+      rgb(5 5 5 / 86%) 74%,
+      rgb(5 5 5 / 96%) 100%
+    );
+  }
+  .about-content {
+    padding-top: 7.5rem;
+    padding-bottom: 1.25rem;
+  }
+  .about-intro {
+    display: block;
+  }
+  .about-intro h1 {
+    font-size: clamp(3.3rem, 15vw, 5.2rem);
+  }
+  .about-lead {
     display: none;
   }
-  .portrait-front--saioa {
-    y: -23px;
-    height: 132px;
+  .about-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: stretch;
   }
-  .story-panel h1,
-  .story-panel h2,
-  .story-manifesto h2 {
-    font-size: clamp(3.5rem, 17vw, 5.2rem);
+  .profile-biography {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
   }
-  .story-saioa,
-  .story-hector {
-    right: var(--space-gutter);
-    bottom: 5rem;
-    left: var(--space-gutter);
+  .profile-controls {
+    order: -1;
   }
-  .story-hector {
-    text-align: left;
+  .profile-meta {
+    grid-template-columns: 1fr auto;
   }
-  .story-hector blockquote {
-    margin-left: 0;
+  .profile-meta span {
+    display: none;
   }
-  .story-hector .profile-bio {
-    margin-left: 0;
+  .profile-thumbnail {
+    width: 3rem;
+    height: 3rem;
   }
-  .story-manifesto {
-    width: calc(100% - var(--space-gutter) * 2);
-    text-align: left;
-  }
-  .story-manifesto > span {
-    margin-left: 0;
+}
+@media (max-height: 720px) and (min-width: 801px) {
+  .profile-biography {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-scroll {
-    height: auto;
+  .portrait-frame,
+  .profile-option,
+  .profile-thumbnail,
+  .active-mark {
+    transition: none;
   }
-  .about-sticky {
-    position: relative;
+  .profile-copy,
+  .profile-name {
+    animation: none;
   }
-  .portrait-transition image:first-of-type,
-  .dissolve-edge,
-  .story-saioa,
-  .story-manifesto,
-  .scroll-progress {
-    display: none;
+  .portrait {
+    animation: none;
+    transform: none;
   }
-  .story-hector {
-    opacity: 1 !important;
+  .animated-title .title-letter {
+    opacity: 1;
+    animation: none;
+    filter: none;
+    transform: none;
   }
 }
 </style>

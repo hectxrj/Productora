@@ -51,7 +51,7 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
       <h2 id="lens-title">Cada historia pide<br /><em>su propio enfoque.</em></h2>
     </div>
 
-    <div class="lens-scene" aria-hidden="true">
+    <div class="lens-scene" aria-hidden="true" data-clapper>
       <div class="lens-shadow"></div>
       <div class="lens-body">
         <div class="focus-ring">

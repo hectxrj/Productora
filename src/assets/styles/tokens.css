@@ -3,11 +3,11 @@
   --color-background: #fbf9f5;
   --color-ivory: #f5f0e8;
   --color-beige: #d9cbbb;
-  --color-camel: #a77c55;
-  --color-espresso: #33261f;
-  --color-charcoal: #171513;
+  --color-camel: #111111;
+  --color-espresso: #111111;
+  --color-charcoal: #0b0b0b;
   --color-text: var(--color-espresso);
-  --color-text-muted: #70645a;
+  --color-text-muted: #686868;
   --color-border: var(--color-beige);
   --color-focus: var(--color-camel);
   --font-body: 'Manrope', system-ui, sans-serif;

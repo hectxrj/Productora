@@ -28,7 +28,7 @@ import { RouterLink } from 'vue-router'
   padding-inline: var(--space-gutter);
   background: var(--color-charcoal);
   font-size: 0.65rem;
-  color: #d9cbbb;
+  color: var(--color-beige);
 }
 .footer-identity {
   display: flex;

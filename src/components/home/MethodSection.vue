@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #33261f2e;
+  border-bottom: 1px solid #1111112e;
 }
 
 .method-heading p {
@@ -188,21 +188,21 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.75fr);
   min-height: clamp(31rem, 62vh, 48rem);
-  border-bottom: 1px solid #33261f2e;
+  border-bottom: 1px solid #1111112e;
 }
 
 .method-media {
   position: relative;
   min-height: 31rem;
   overflow: hidden;
-  background: #d8cec2;
+  background: var(--color-beige);
 }
 
 .method-media::after {
   position: absolute;
   inset: 0;
   content: '';
-  background: linear-gradient(180deg, transparent 55%, #1f171136);
+  background: linear-gradient(180deg, transparent 55%, #00000036);
   pointer-events: none;
 }
 
@@ -308,7 +308,7 @@ onBeforeUnmount(() => {
   height: 2.8rem;
   padding: 0;
   place-items: center;
-  border: 1px solid #33261f52;
+  border: 1px solid #11111152;
   border-radius: 50%;
   background: transparent;
   color: inherit;
@@ -337,7 +337,7 @@ onBeforeUnmount(() => {
   padding: 1.25rem 0;
   overflow: hidden;
   border: 0;
-  border-right: 1px solid #33261f2e;
+  border-right: 1px solid #1111112e;
   background: transparent;
   color: var(--color-text-muted);
   text-align: left;

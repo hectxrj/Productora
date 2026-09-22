@@ -118,7 +118,7 @@ defineProps<{
   color: var(--color-espresso);
 }
 .legal-body :deep(.pending-value) {
-  color: #8a4b32;
+  color: #9b1c1c;
   font-weight: 500;
 }
 .legal-updated {

@@ -106,7 +106,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
   min-height: 100svh;
   padding-block: clamp(8.5rem, 14vw, 11rem) clamp(5rem, 8vw, 8rem);
   background:
-    radial-gradient(circle at 14% 75%, rgb(184 149 117 / 16%), transparent 26rem),
+    radial-gradient(circle at 14% 75%, rgb(217 203 187 / 24%), transparent 26rem),
     var(--color-beige);
 }
 .contact-section--page .contact-layout {

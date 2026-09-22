@@ -188,7 +188,7 @@ onUnmounted(() => {
         :style="{ '--order': index }"
         @click="close"
       >
-        {{ link.label }} <span aria-hidden="true">↗</span>
+        {{ link.label }}
       </RouterLink>
     </nav>
   </header>
@@ -251,8 +251,8 @@ onUnmounted(() => {
 .is-scrolled .nav-shell {
   max-width: 75rem;
   border-color: #fbf9f526;
-  background: #171513e8;
-  box-shadow: 0 0.8rem 2.7rem #0908073d;
+  background: #0b0b0be8;
+  box-shadow: 0 0.8rem 2.7rem #0000003d;
   backdrop-filter: blur(18px) saturate(1.25);
 }
 .topbar.is-scrolled {
@@ -261,13 +261,13 @@ onUnmounted(() => {
 .is-scrolled.is-light .nav-shell,
 .is-scrolled-light .nav-shell {
   color: var(--color-espresso);
-  border-color: #33261f1c;
-  background: #fbf9f5d9;
-  box-shadow: 0 0.8rem 2.7rem #33261f18;
+  border-color: #1111111c;
+  background: #fbf9f5e8;
+  box-shadow: 0 0.8rem 2.7rem #00000018;
 }
 .is-light .spotlight,
 .is-scrolled-light .spotlight {
-  background: radial-gradient(circle, #a77c5526, transparent 68%);
+  background: radial-gradient(circle, #1111111f, transparent 68%);
 }
 .brand {
   position: relative;
@@ -306,7 +306,7 @@ onUnmounted(() => {
 }
 .is-light .desktop-links a,
 .is-scrolled-light .desktop-links a {
-  color: #70645a;
+  color: #686868;
 }
 .desktop-links a.router-link-active {
   color: var(--color-background);
@@ -315,7 +315,7 @@ onUnmounted(() => {
 .is-light .desktop-links a.router-link-active,
 .is-scrolled-light .desktop-links a.router-link-active {
   color: var(--color-espresso);
-  background: #33261f0a;
+  background: #1111110a;
 }
 .desktop-links a.router-link-active::after {
   position: absolute;
@@ -350,7 +350,7 @@ onUnmounted(() => {
 }
 .is-light .header-cta,
 .is-scrolled-light .header-cta {
-  background: #79624d;
+  background: #111111;
   color: var(--color-background);
 }
 .header-cta:active {
@@ -371,7 +371,7 @@ onUnmounted(() => {
   .is-light .desktop-links a:hover,
   .is-scrolled-light .desktop-links a:hover {
     color: var(--color-espresso);
-    background: #33261f0a;
+    background: #1111110a;
   }
   .header-cta:hover {
     background: var(--color-beige);
@@ -414,8 +414,8 @@ onUnmounted(() => {
     inset: 0;
     z-index: 10;
     background:
-      radial-gradient(circle at 15% 10%, #a77c5547, transparent 42%),
-      linear-gradient(180deg, #1b16119e, #33261fc7);
+      radial-gradient(circle at 15% 10%, #ffffff17, transparent 42%),
+      linear-gradient(180deg, #080808b8, #000000e6);
     opacity: 0;
     visibility: hidden;
     content: '';
@@ -457,8 +457,8 @@ onUnmounted(() => {
   }
   .is-light .burger,
   .is-scrolled-light .burger {
-    border-color: #33261f1c;
-    background: #33261f08;
+    border-color: #1111111c;
+    background: #11111108;
   }
   .burger i {
     width: 1.15rem;
@@ -484,9 +484,9 @@ onUnmounted(() => {
     overflow: auto;
     border: 1px solid #fbf9f51a;
     border-radius: 1.5rem;
-    background: linear-gradient(145deg, #3a2c24fa, #2b211cfa);
+    background: #050505;
     color: var(--color-background);
-    box-shadow: 0 1.5rem 4rem #140f0b59;
+    box-shadow: 0 1.5rem 4rem #00000059;
     opacity: 0;
     transform: translateY(-0.6rem);
     visibility: hidden;
@@ -513,7 +513,7 @@ onUnmounted(() => {
     display: flex;
     justify-content: space-between;
     padding: 0.62rem 0;
-    border-bottom: 1px solid #d9cbbb30;
+    border-bottom: 1px solid #ffffff26;
     font-family: var(--font-display);
     font-size: clamp(2.25rem, 11.5vw, 3.25rem);
     text-decoration: none;

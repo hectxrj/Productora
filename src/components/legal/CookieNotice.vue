@@ -48,7 +48,7 @@ function dismiss() {
   margin-left: auto;
   padding: 0.85rem 0.9rem 0.85rem 1.1rem;
   border: 1px solid #d9cbbb66;
-  background: #171513f5;
+  background: #0b0b0bf5;
   color: var(--color-background);
   box-shadow: 0 1.2rem 3rem #00000038;
 }
