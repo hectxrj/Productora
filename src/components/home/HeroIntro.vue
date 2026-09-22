@@ -1,3 +1,7 @@
+<script lang="ts">
+let introPlayed = false
+</script>
+
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
@@ -49,12 +53,15 @@ function handleKeydown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
+  if (introPlayed) return
+
   const canPlayIntro =
     matchMedia('(min-width: 801px)').matches &&
     matchMedia('(hover: hover) and (pointer: fine)').matches &&
     !matchMedia('(prefers-reduced-motion: reduce)').matches
 
   if (!canPlayIntro) return
+  introPlayed = true
   active.value = true
   previousOverflow = document.body.style.overflow
   document.body.style.overflow = 'hidden'

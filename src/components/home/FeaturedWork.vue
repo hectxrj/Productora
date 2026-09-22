@@ -61,8 +61,8 @@ onBeforeUnmount(() => videos.forEach((video) => video.pause()))
 <template>
   <section class="featured-work" aria-labelledby="featured-title">
     <header class="featured-heading container">
-      <h2 id="featured-title">El trabajo<br />habla por nosotros.</h2>
-      <p>
+      <h2 id="featured-title" data-text-reveal>El trabajo<br />habla por nosotros.</h2>
+      <p data-text-reveal style="--reveal-delay: 160ms">
         Ideas que pasan del papel a la pantalla. Una selección de procesos, imágenes y relatos en
         movimiento.
       </p>
@@ -93,7 +93,11 @@ onBeforeUnmount(() => videos.forEach((video) => video.pause()))
               aria-hidden="true"
             ></video>
           </div>
-          <div class="work-caption">
+          <div
+            class="work-caption"
+            data-text-reveal
+            :style="`--reveal-delay: ${100 + index * 100}ms`"
+          >
             <h3>{{ project.title }}</h3>
             <p>{{ project.category }}</p>
             <span aria-hidden="true">↗</span>

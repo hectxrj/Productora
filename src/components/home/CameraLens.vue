@@ -47,8 +47,10 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
     @pointerleave="resetLens"
   >
     <div class="lens-intro container">
-      <p>Una mirada propia</p>
-      <h2 id="lens-title">Cada historia pide<br /><em>su propio enfoque.</em></h2>
+      <p data-text-reveal>Una mirada propia</p>
+      <h2 id="lens-title" data-text-reveal style="--reveal-delay: 140ms">
+        Cada historia pide<br /><em>su propio enfoque.</em>
+      </h2>
     </div>
 
     <div class="lens-scene" aria-hidden="true" data-clapper>

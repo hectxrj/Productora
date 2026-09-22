@@ -1,7 +1,7 @@
 <template>
   <section class="home-section manifesto container" aria-label="Nuestro manifiesto">
-    <p class="eyebrow">Lo que nos mueve</p>
-    <p>
+    <p class="eyebrow" data-text-reveal>Lo que nos mueve</p>
+    <p data-text-reveal style="--reveal-delay: 140ms">
       Una idea se convierte en <em>imagen.</em><br />Una imagen, en <em>emoción.</em><br />Una
       emoción, en <em>recuerdo.</em>
     </p>
