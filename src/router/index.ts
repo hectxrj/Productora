@@ -13,7 +13,7 @@ const router = createRouter({
       name: 'home',
       component: () => import('@/views/HomeView.vue'),
       meta: {
-        title: 'The Eye Code · Productora audiovisual',
+        title: 'The Eye Code · Productora audiovisual creativa en Bilbao',
         description: DEFAULT_DESCRIPTION,
       },
     },

@@ -439,6 +439,10 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
   }
 }
 @media (max-width: 800px) {
+  .about-carousel,
+  .about-content {
+    min-height: max(100svh, 53rem);
+  }
   .portrait-shade {
     background: linear-gradient(
       180deg,
@@ -469,7 +473,7 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
     justify-items: center;
   }
   .portrait {
-    inset: clamp(7.5rem, 14svh, 9rem) -2.5% auto;
+    inset: 9rem -2.5% auto;
   }
   .about-lead {
     display: none;

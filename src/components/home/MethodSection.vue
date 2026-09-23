@@ -112,11 +112,6 @@ onBeforeUnmount(() => {
         <Transition name="method-image">
           <img :key="current.letter" :src="current.image" :alt="current.alt" />
         </Transition>
-
-        <div class="method-counter" aria-hidden="true">
-          <span>{{ String(active + 1).padStart(2, '0') }}</span>
-          <span>{{ String(steps.length).padStart(2, '0') }}</span>
-        </div>
       </div>
 
       <article :key="current.letter" class="method-copy">
@@ -126,11 +121,6 @@ onBeforeUnmount(() => {
           <h1 id="method-title">{{ current.title }}</h1>
           <p class="method-summary">{{ current.summary }}</p>
           <p class="method-detail">{{ current.detail }}</p>
-        </div>
-
-        <div class="method-navigation">
-          <button type="button" @click="show(active - 1)">Anterior</button>
-          <button type="button" @click="show(active + 1)">Siguiente</button>
         </div>
       </article>
     </div>
@@ -226,28 +216,6 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 
-.method-counter {
-  position: absolute;
-  z-index: 2;
-  right: 1.4rem;
-  bottom: 1.2rem;
-  display: flex;
-  gap: 2.5rem;
-  color: #fff;
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-}
-
-.method-counter span:first-child::after {
-  position: absolute;
-  top: 50%;
-  left: 1.65rem;
-  width: 1.6rem;
-  height: 1px;
-  background: #ffffff9c;
-  content: '';
-}
-
 .method-copy {
   display: flex;
   flex-direction: column;
@@ -290,28 +258,6 @@ onBeforeUnmount(() => {
   color: var(--color-text-muted);
   font-size: 0.76rem;
   line-height: 1.65;
-}
-
-.method-navigation {
-  display: flex;
-  gap: 0.55rem;
-  margin-top: 2rem;
-}
-
-.method-navigation button {
-  padding: 0.65rem 0.9rem;
-  border: 1px solid #11111152;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  transition:
-    background 0.25s,
-    color 0.25s;
-}
-
-.method-navigation button:focus-visible {
-  background: var(--color-espresso);
-  color: var(--color-ivory);
 }
 
 .method-tabs {
@@ -381,11 +327,6 @@ onBeforeUnmount(() => {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .method-navigation button:hover {
-    background: var(--color-espresso);
-    color: var(--color-ivory);
-  }
-
   .method-story:hover .tab-progress {
     animation-play-state: paused;
   }
