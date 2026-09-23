@@ -115,9 +115,33 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
               >
             </span>
             <span class="title-mobile" aria-hidden="true">
-              <span>Dos miradas.</span>
-              <span>Una forma</span>
-              <span>de crear.</span>
+              <span class="title-mobile-line">
+                <span
+                  v-for="(letter, index) in 'Dos miradas.'.split('')"
+                  :key="`mobile-one-${index}`"
+                  class="title-letter"
+                  :style="{ '--letter-index': index }"
+                  >{{ letter }}</span
+                >
+              </span>
+              <span class="title-mobile-line">
+                <span
+                  v-for="(letter, index) in 'Una forma'.split('')"
+                  :key="`mobile-two-${index}`"
+                  class="title-letter"
+                  :style="{ '--letter-index': index + 12 }"
+                  >{{ letter }}</span
+                >
+              </span>
+              <span class="title-mobile-line">
+                <span
+                  v-for="(letter, index) in 'de crear.'.split('')"
+                  :key="`mobile-three-${index}`"
+                  class="title-letter"
+                  :style="{ '--letter-index': index + 21 }"
+                  >{{ letter }}</span
+                >
+              </span>
             </span>
           </h1>
         </div>
@@ -445,7 +469,7 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
     justify-items: center;
   }
   .portrait {
-    inset: 2% -2.5% -7%;
+    inset: clamp(7.5rem, 14svh, 9rem) -2.5% auto;
   }
   .about-lead {
     display: none;
@@ -455,12 +479,6 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
     flex-direction: column;
     gap: 1.5rem;
     align-items: stretch;
-  }
-  .profile-biography {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
   }
   .profile-controls {
     order: -1;
