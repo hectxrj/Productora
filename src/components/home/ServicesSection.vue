@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { RouterLink } from 'vue-router'
 
 const services = [
   {
@@ -168,7 +167,6 @@ onUnmounted(() => {
           <div class="service-copy">
             <h2>{{ service.title }}</h2>
             <p class="service-detail">{{ service.detail }}</p>
-            <RouterLink to="/contacto">Explorar <span aria-hidden="true">↗</span></RouterLink>
           </div>
         </article>
       </div>
@@ -218,7 +216,7 @@ onUnmounted(() => {
   transform-style: preserve-3d;
   filter: blur(8px);
   animation: title-letter-reveal 680ms var(--ease-cinematic) forwards;
-  animation-delay: calc(100ms + var(--letter-index) * 65ms);
+  animation-delay: calc(80ms + var(--letter-index) * 45ms);
   will-change: transform, opacity, filter;
 }
 @keyframes title-letter-reveal {
@@ -324,10 +322,23 @@ onUnmounted(() => {
   }
   .services-intro {
     gap: 1.5rem;
+    text-align: center;
   }
   .services-intro h1 {
-    font-size: clamp(3.5rem, 17vw, 6rem);
+    font-size: clamp(2.65rem, 12vw, 4rem);
+    line-height: 0.95;
     white-space: normal;
+  }
+  .animated-title .title-part {
+    display: block;
+    white-space: nowrap;
+  }
+  .animated-title .title-part + .title-part {
+    margin-top: 0.25rem;
+    margin-left: 0;
+  }
+  .services-intro > p {
+    margin-inline: auto;
   }
   .service-card.featured {
     grid-column: auto;

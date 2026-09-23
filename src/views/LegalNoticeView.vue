@@ -16,15 +16,19 @@ import { legalConfig } from '@/config/legal'
           <dt>Nombre comercial</dt>
           <dd>{{ legalConfig.commercialName }}</dd>
           <dt>Titular</dt>
-          <dd class="pending-value">{{ legalConfig.owner }}</dd>
-          <dt>NIF/CIF</dt>
-          <dd class="pending-value">{{ legalConfig.taxId }}</dd>
+          <dd>{{ legalConfig.owner }}</dd>
+          <template v-if="legalConfig.taxId">
+            <dt>NIF/CIF</dt>
+            <dd>{{ legalConfig.taxId }}</dd>
+          </template>
           <dt>Domicilio</dt>
-          <dd class="pending-value">{{ legalConfig.address }}</dd>
+          <dd>{{ legalConfig.address }}</dd>
           <dt>Correo electrónico</dt>
           <dd class="pending-value">{{ legalConfig.email }}</dd>
-          <dt>Datos registrales</dt>
-          <dd class="pending-value">{{ legalConfig.registry }}</dd>
+          <template v-if="legalConfig.registry">
+            <dt>Datos registrales</dt>
+            <dd>{{ legalConfig.registry }}</dd>
+          </template>
           <dt>Sitio web</dt>
           <dd>{{ legalConfig.website }}</dd>
         </dl>

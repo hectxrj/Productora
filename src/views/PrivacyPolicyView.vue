@@ -14,11 +14,13 @@ import { legalConfig } from '@/config/legal'
       <div class="legal-copy">
         <dl>
           <dt>Responsable del tratamiento</dt>
-          <dd class="pending-value">{{ legalConfig.owner }}</dd>
-          <dt>NIF/CIF</dt>
-          <dd class="pending-value">{{ legalConfig.taxId }}</dd>
+          <dd>{{ legalConfig.owner }}</dd>
+          <template v-if="legalConfig.taxId">
+            <dt>NIF/CIF</dt>
+            <dd>{{ legalConfig.taxId }}</dd>
+          </template>
           <dt>Dirección</dt>
-          <dd class="pending-value">{{ legalConfig.address }}</dd>
+          <dd>{{ legalConfig.address }}</dd>
           <dt>Contacto de privacidad</dt>
           <dd class="pending-value">{{ legalConfig.email }}</dd>
         </dl>
@@ -67,9 +69,10 @@ import { legalConfig } from '@/config/legal'
       <div class="legal-copy">
         <p>
           Podrán acceder a los datos proveedores tecnológicos necesarios para alojar y mantener la
-          web, bajo las garantías contractuales correspondientes. Si contactas mediante WhatsApp,
-          tus datos también serán tratados por dicho proveedor conforme a sus propias condiciones.
-          No se venderán datos personales a terceros.
+          web y gestionar el envío de los mensajes, incluidos Vercel y Resend, bajo las garantías
+          contractuales correspondientes. Si contactas mediante WhatsApp, tus datos también serán
+          tratados por dicho proveedor conforme a sus propias condiciones. No se venderán datos
+          personales a terceros.
         </p>
       </div>
     </section>
@@ -87,12 +90,12 @@ import { legalConfig } from '@/config/legal'
       </div>
     </section>
     <section>
-      <h2>Formulario actual</h2>
+      <h2>Formulario de contacto</h2>
       <div class="legal-copy">
         <p>
-          El formulario visible en la web todavía no realiza envíos ni almacena información. Esta
-          política deberá revisarse antes de activarlo e identificar el proveedor que gestione el
-          envío de los mensajes.
+          Los datos que envíes mediante el formulario se utilizarán para recibir y responder tu
+          consulta. El mensaje se procesa mediante la infraestructura de Vercel y se envía por
+          correo electrónico a través de Resend.
         </p>
       </div>
     </section>

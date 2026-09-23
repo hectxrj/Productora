@@ -128,13 +128,9 @@ onBeforeUnmount(() => {
           <p class="method-detail">{{ current.detail }}</p>
         </div>
 
-        <div class="method-arrows">
-          <button type="button" aria-label="Ver la etapa anterior" @click="show(active - 1)">
-            ←
-          </button>
-          <button type="button" aria-label="Ver la etapa siguiente" @click="show(active + 1)">
-            →
-          </button>
+        <div class="method-navigation">
+          <button type="button" @click="show(active - 1)">Anterior</button>
+          <button type="button" @click="show(active + 1)">Siguiente</button>
         </div>
       </article>
     </div>
@@ -296,20 +292,15 @@ onBeforeUnmount(() => {
   line-height: 1.65;
 }
 
-.method-arrows {
+.method-navigation {
   display: flex;
   gap: 0.55rem;
   margin-top: 2rem;
 }
 
-.method-arrows button {
-  display: grid;
-  width: 2.8rem;
-  height: 2.8rem;
-  padding: 0;
-  place-items: center;
+.method-navigation button {
+  padding: 0.65rem 0.9rem;
   border: 1px solid #11111152;
-  border-radius: 50%;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -318,7 +309,7 @@ onBeforeUnmount(() => {
     color 0.25s;
 }
 
-.method-arrows button:focus-visible {
+.method-navigation button:focus-visible {
   background: var(--color-espresso);
   color: var(--color-ivory);
 }
@@ -390,7 +381,7 @@ onBeforeUnmount(() => {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .method-arrows button:hover {
+  .method-navigation button:hover {
     background: var(--color-espresso);
     color: var(--color-ivory);
   }

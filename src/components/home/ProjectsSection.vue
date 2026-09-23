@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 
 const titleLines = [
@@ -28,6 +29,38 @@ const projects = [
     format: 'landscape',
   },
 ]
+
+const videos: HTMLVideoElement[] = []
+let observer: IntersectionObserver | undefined
+
+function setVideo(element: HTMLVideoElement | null, index: number) {
+  if (element) videos[index] = element
+}
+
+onMounted(() => {
+  if (!('IntersectionObserver' in window)) return
+
+  observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target as HTMLVideoElement
+        if (entry.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          void video.play()
+        } else {
+          video.pause()
+        }
+      })
+    },
+    { rootMargin: '20% 0px', threshold: 0.15 },
+  )
+
+  videos.forEach((video) => observer?.observe(video))
+})
+
+onUnmounted(() => {
+  observer?.disconnect()
+  videos.forEach((video) => video.pause())
+})
 </script>
 
 <template>
@@ -50,13 +83,20 @@ const projects = [
 
     <div class="projects-grid container">
       <article
-        v-for="project in projects"
+        v-for="(project, index) in projects"
         :key="project.title"
         class="project-card"
         :class="`project-card--${project.format}`"
       >
         <div class="project-media">
-          <video :src="project.src" autoplay muted loop playsinline preload="metadata"></video>
+          <video
+            :ref="(element) => setVideo(element as HTMLVideoElement | null, index)"
+            :src="project.src"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
         </div>
         <div class="project-caption">
           <h3>{{ project.title }}</h3>
@@ -114,7 +154,7 @@ const projects = [
   white-space: pre;
   filter: blur(8px);
   animation: title-letter-reveal 680ms var(--ease-cinematic) forwards;
-  animation-delay: calc(100ms + var(--letter-index) * 65ms);
+  animation-delay: calc(80ms + var(--letter-index) * 45ms);
   will-change: transform, opacity, filter;
 }
 @keyframes title-letter-reveal {

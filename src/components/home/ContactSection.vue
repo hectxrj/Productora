@@ -84,7 +84,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
                 d="M16.04 3.2A12.7 12.7 0 0 0 5.1 22.36L3.2 28.8l6.6-1.75A12.78 12.78 0 1 0 16.04 3.2Zm0 22.96c-2.15 0-4.24-.63-6.02-1.82l-.43-.28-3.92 1.04 1.06-3.82-.3-.46a10.26 10.26 0 1 1 9.61 5.34Zm5.63-7.69c-.31-.15-1.82-.9-2.1-1-.28-.1-.49-.15-.7.16-.2.3-.8 1-1 1.2-.18.2-.36.23-.67.08-.31-.16-1.3-.48-2.48-1.53a9.32 9.32 0 0 1-1.72-2.14c-.18-.31-.02-.48.14-.63.14-.14.31-.36.46-.54.16-.18.21-.31.31-.51.1-.2.05-.39-.02-.54-.08-.16-.7-1.68-.95-2.3-.25-.6-.5-.52-.7-.53h-.59c-.2 0-.54.08-.82.39-.28.3-1.08 1.05-1.08 2.57s1.1 2.98 1.26 3.19c.15.2 2.18 3.32 5.27 4.66.74.32 1.31.5 1.76.65.74.24 1.41.2 1.94.13.6-.09 1.82-.75 2.08-1.47.26-.72.26-1.34.18-1.47-.07-.13-.28-.2-.59-.36Z"
               />
             </svg>
-            WhatsApp <span aria-hidden="true">↗</span>
+            WhatsApp
           </a>
         </div>
       </div>
@@ -133,7 +133,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
   transform-style: preserve-3d;
   filter: blur(8px);
   animation: title-letter-reveal 680ms var(--ease-cinematic) forwards;
-  animation-delay: calc(100ms + var(--letter-index) * 65ms);
+  animation-delay: calc(80ms + var(--letter-index) * 45ms);
   will-change: transform, opacity, filter;
 }
 @keyframes title-letter-reveal {
@@ -224,9 +224,6 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
 @media (hover: hover) and (pointer: fine) {
   .form-toggle:hover {
     background: var(--color-charcoal);
-  }
-  .whatsapp-link:hover span {
-    transform: translate(0.15rem, -0.15rem);
   }
   .whatsapp-link:hover {
     border-color: #187944;

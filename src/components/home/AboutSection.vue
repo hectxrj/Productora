@@ -114,6 +114,11 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
                 >{{ letter }}</span
               >
             </span>
+            <span class="title-mobile" aria-hidden="true">
+              <span>Dos miradas.</span>
+              <span>Una forma</span>
+              <span>de crear.</span>
+            </span>
           </h1>
         </div>
       </header>
@@ -141,7 +146,7 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
               <span class="profile-thumbnail">
                 <img :src="profile.image" alt="" :style="{ objectPosition: profile.position }" />
               </span>
-              <span>{{ profile.firstName }}</span>
+              <span class="profile-first-name">{{ profile.firstName }}</span>
             </button>
           </div>
 
@@ -228,6 +233,9 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
   display: block;
   width: fit-content;
 }
+.animated-title .title-mobile {
+  display: none;
+}
 .animated-title .title-letter {
   display: inline-block;
   white-space: pre;
@@ -237,7 +245,7 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
   transform-style: preserve-3d;
   filter: blur(8px);
   animation: title-letter-reveal 680ms var(--ease-cinematic) forwards;
-  animation-delay: calc(100ms + var(--letter-index) * 65ms);
+  animation-delay: calc(80ms + var(--letter-index) * 45ms);
   will-change: transform, opacity, filter;
 }
 @keyframes title-letter-reveal {
@@ -299,10 +307,16 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
   background: transparent;
   color: rgb(245 240 232 / 62%);
   cursor: pointer;
-  font-size: 0.65rem;
   gap: 0.45rem;
   justify-items: center;
   transition: color 250ms ease;
+}
+.profile-first-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1;
 }
 .profile-option--active {
   color: var(--color-ivory);
@@ -356,7 +370,11 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
 }
 .profile-name {
   animation: copy-in 500ms var(--ease-cinematic) both;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1;
 }
 @keyframes copy-in {
   from {
@@ -412,9 +430,22 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
   }
   .about-intro {
     display: block;
+    text-align: center;
   }
   .about-intro h1 {
-    font-size: clamp(3.3rem, 15vw, 5.2rem);
+    max-width: 100%;
+    font-size: clamp(2.65rem, 12vw, 4rem);
+    line-height: 0.92;
+  }
+  .animated-title .title-line {
+    display: none;
+  }
+  .animated-title .title-mobile {
+    display: grid;
+    justify-items: center;
+  }
+  .portrait {
+    inset: 2% -2.5% -7%;
   }
   .about-lead {
     display: none;
@@ -443,6 +474,12 @@ onBeforeUnmount(() => cancelAnimationFrame(pointerFrame))
   .profile-thumbnail {
     width: 3rem;
     height: 3rem;
+  }
+  .profile-first-name {
+    font-size: 1rem;
+  }
+  .profile-name {
+    font-size: 1.5rem;
   }
 }
 @media (max-height: 720px) and (min-width: 801px) {

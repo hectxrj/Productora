@@ -18,9 +18,7 @@ defineProps<{
 
     <aside class="legal-pending" role="note">
       <strong>Documento pendiente de completar</strong>
-      <p>
-        Antes de publicar la web deben incorporarse los datos fiscales y de contacto del titular.
-      </p>
+      <p>Antes de publicar la web debe incorporarse el correo electrónico de contacto.</p>
     </aside>
 
     <div class="legal-body">

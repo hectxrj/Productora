@@ -82,7 +82,7 @@ onUnmounted(() => {
     </div>
     <div class="hero-meta" data-clapper-ignore>
       <p>{{ slides[active]?.note }}</p>
-      <RouterLink to="/proyectos">Ver proyectos <span aria-hidden="true">↗</span></RouterLink>
+      <RouterLink to="/proyectos">Ver proyectos</RouterLink>
     </div>
   </section>
 </template>

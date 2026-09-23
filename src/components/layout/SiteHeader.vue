@@ -156,9 +156,7 @@ onUnmounted(() => {
         </RouterLink>
       </nav>
 
-      <RouterLink class="header-cta" to="/contacto">
-        Hablemos <span aria-hidden="true">↗</span>
-      </RouterLink>
+      <RouterLink class="header-cta" to="/contacto">Hablemos</RouterLink>
 
       <button
         ref="burger"

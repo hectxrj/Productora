@@ -1,10 +1,10 @@
 export const legalConfig = {
   commercialName: 'The Eye Code',
-  owner: '[Pendiente: nombre completo o razón social]',
-  taxId: '[Pendiente: NIF o CIF]',
-  address: '[Pendiente: domicilio profesional o social]',
+  owner: 'Saioa Martín Sánchez',
+  taxId: '',
+  address: 'Santutxu 22, 13A',
   email: '[Pendiente: correo electrónico de contacto]',
-  registry: '[Pendiente: datos registrales, si corresponde]',
-  website: 'https://productora-two.vercel.app/',
-  updatedAt: '17 de septiembre de 2026',
+  registry: '',
+  website: 'https://theeyecode.com/',
+  updatedAt: '23 de septiembre de 2026',
 }

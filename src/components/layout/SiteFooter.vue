@@ -1,11 +1,23 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+
+function scrollToTop() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+}
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="footer-identity">
-      <span class="footer-brand">THE EYE CODE</span>
+      <button
+        class="footer-brand"
+        type="button"
+        aria-label="Volver al principio de esta página"
+        @click="scrollToTop"
+      >
+        THE EYE CODE
+      </button>
       <span>Productora audiovisual · Bilbao</span>
     </div>
     <nav class="footer-legal" aria-label="Información legal">
@@ -13,13 +25,12 @@ import { RouterLink } from 'vue-router'
       <RouterLink to="/politica-privacidad">Privacidad</RouterLink>
       <RouterLink to="/politica-cookies">Cookies</RouterLink>
     </nav>
-    <RouterLink class="footer-home" to="/">Inicio ↑</RouterLink>
   </footer>
 </template>
 <style scoped>
 .site-footer {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 2rem;
   padding-block: 2rem;
@@ -35,25 +46,36 @@ import { RouterLink } from 'vue-router'
   align-items: baseline;
   gap: 1.2rem;
 }
-.footer-brand {
+.site-footer .footer-brand {
   font-family: var(--font-display);
   font-size: 1.3rem;
   color: var(--color-background);
 }
-.site-footer a {
+.footer-brand span {
+  display: inline-block;
+  margin-left: 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+}
+.site-footer a,
+.site-footer button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
   text-decoration: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  .site-footer a:hover {
-    text-decoration: underline;
+  .site-footer a:hover,
+  .site-footer button:hover {
+    text-decoration: none;
   }
 }
 .footer-legal {
   display: flex;
   gap: 1.2rem;
-}
-.footer-home {
-  justify-self: end;
 }
 @media (max-width: 600px) {
   .site-footer {
@@ -68,10 +90,6 @@ import { RouterLink } from 'vue-router'
     grid-column: 1 / -1;
     grid-row: 2;
     flex-wrap: wrap;
-  }
-  .footer-home {
-    grid-column: 2;
-    grid-row: 1;
   }
 }
 </style>

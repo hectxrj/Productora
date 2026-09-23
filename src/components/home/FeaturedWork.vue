@@ -100,7 +100,6 @@ onBeforeUnmount(() => videos.forEach((video) => video.pause()))
           >
             <h3>{{ project.title }}</h3>
             <p>{{ project.category }}</p>
-            <span aria-hidden="true">↗</span>
           </div>
         </RouterLink>
       </article>
@@ -189,7 +188,7 @@ onBeforeUnmount(() => videos.forEach((video) => video.pause()))
 .work-caption {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr;
   gap: 0.4rem 1rem;
   padding-top: 1.15rem;
   border-top: 1px solid currentColor;
@@ -208,19 +207,6 @@ onBeforeUnmount(() => videos.forEach((video) => video.pause()))
   font-size: 0.62rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-}
-
-.work-caption > span {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  font-size: 1.25rem;
-  transition: transform 180ms var(--ease-cinematic);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .work-item:hover .work-caption > span {
-    transform: translate(0.25rem, -0.25rem);
-  }
 }
 
 @media (max-width: 800px) {
@@ -244,8 +230,7 @@ onBeforeUnmount(() => videos.forEach((video) => video.pause()))
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work-media video,
-  .work-caption > span {
+  .work-media video {
     transition: none;
   }
 }

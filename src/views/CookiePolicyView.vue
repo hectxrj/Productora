@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import LegalDocument from '@/components/legal/LegalDocument.vue'
+import { openCookieSettings } from '@/services/analytics'
 </script>
 
 <template>
@@ -12,8 +13,9 @@ import LegalDocument from '@/components/legal/LegalDocument.vue'
       <h2>Situación actual</h2>
       <div class="legal-copy">
         <p>
-          Esta web no utiliza actualmente cookies analíticas, publicitarias, de personalización ni
-          de seguimiento. Tampoco carga vídeos o tipografías desde plataformas externas.
+          Esta web utiliza cookies técnicas necesarias y, únicamente cuando la persona usuaria lo
+          acepta, cookies analíticas de Google Analytics. No utiliza actualmente cookies
+          publicitarias ni de personalización. Los vídeos y las tipografías se alojan localmente.
         </p>
       </div>
     </section>
@@ -21,10 +23,24 @@ import LegalDocument from '@/components/legal/LegalDocument.vue'
       <h2>Almacenamiento técnico</h2>
       <div class="legal-copy">
         <p>
-          El navegador guarda localmente la clave <code>tec-cookie-notice-dismissed</code> cuando
-          cierras el aviso informativo. Su única finalidad es recordar que ya lo has visto. No se
-          envía al servidor, no permite elaborar perfiles y permanece hasta que elimines los datos
-          locales del navegador.
+          El navegador guarda localmente la clave <code>tec-cookie-consent</code> para recordar si
+          se han aceptado o rechazado las cookies analíticas. Su finalidad es conservar esa elección
+          y evitar solicitarla en cada visita.
+        </p>
+      </div>
+    </section>
+    <section>
+      <h2>Google Analytics</h2>
+      <div class="legal-copy">
+        <p>
+          Si aceptas las cookies analíticas, Google Analytics permite conocer de forma agregada cómo
+          se utiliza el sitio, qué páginas se visitan y desde qué tipos de dispositivo se accede. La
+          información se utiliza para analizar y mejorar el funcionamiento de la web.
+        </p>
+
+        <p>
+          Google Analytics se carga mediante Google Tag Manager y permanece bloqueado mientras no
+          exista consentimiento.
         </p>
       </div>
     </section>
@@ -40,13 +56,16 @@ import LegalDocument from '@/components/legal/LegalDocument.vue'
       </div>
     </section>
     <section>
-      <h2>Cambios futuros</h2>
+      <h2>Configurar o retirar el consentimiento</h2>
       <div class="legal-copy">
         <p>
-          Si en el futuro se añaden analítica, publicidad, contenido incrustado u otras tecnologías
-          no necesarias, se actualizará esta política y se solicitará consentimiento antes de
-          activarlas. Las opciones de aceptar y rechazar se ofrecerán con la misma visibilidad.
+          Puedes aceptar o rechazar las cookies analíticas desde el aviso inicial. También puedes
+          cambiar tu elección en cualquier momento desde esta página. Al retirarlo, se eliminan las
+          cookies analíticas accesibles desde este sitio y Google Analytics deja de cargarse.
         </p>
+        <button class="cookie-settings-button" type="button" @click="openCookieSettings">
+          Configurar cookies
+        </button>
       </div>
     </section>
     <section>
@@ -60,3 +79,15 @@ import LegalDocument from '@/components/legal/LegalDocument.vue'
     </section>
   </LegalDocument>
 </template>
+
+<style scoped>
+.cookie-settings-button {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+</style>

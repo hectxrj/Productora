@@ -12,14 +12,48 @@ const fields = reactive({
 })
 
 const isTalent = computed(() => fields.reason === 'talent')
-const formStatus = ref('El envío se conectará al correo de la empresa antes de publicar la web.')
+const privacyAccepted = ref(false)
+const website = ref('')
+const isSubmitting = ref(false)
+const formStatus = ref('')
 
-function handleSubmit(event: Event) {
+async function handleSubmit(event: Event) {
   const form = event.currentTarget as HTMLFormElement
   if (!form.reportValidity()) return
 
-  formStatus.value =
-    'Los datos son válidos. Falta conectar el formulario al correo antes de poder enviarlo.'
+  isSubmitting.value = true
+  formStatus.value = 'Enviando mensaje…'
+
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...fields,
+        privacy: privacyAccepted.value,
+        website: website.value,
+      }),
+    })
+    const result = (await response.json()) as { error?: string }
+
+    if (!response.ok) throw new Error(result.error || 'No se ha podido enviar el mensaje.')
+
+    Object.assign(fields, {
+      name: '',
+      email: '',
+      phone: '',
+      reason: '',
+      portfolio: '',
+      message: '',
+    })
+    privacyAccepted.value = false
+    website.value = ''
+    formStatus.value = 'Mensaje enviado. Gracias, te responderemos lo antes posible.'
+  } catch (error) {
+    formStatus.value = error instanceof Error ? error.message : 'No se ha podido enviar el mensaje.'
+  } finally {
+    isSubmitting.value = false
+  }
 }
 </script>
 
@@ -30,6 +64,18 @@ function handleSubmit(event: Event) {
     aria-describedby="form-status"
     @submit.prevent="handleSubmit"
   >
+    <div class="website-field" aria-hidden="true">
+      <label for="contact-website">No rellenar este campo</label>
+      <input
+        id="contact-website"
+        v-model="website"
+        name="website"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
     <div class="field-row">
       <div class="field">
         <label for="contact-name">Nombre <span aria-hidden="true">*</span></label>
@@ -81,7 +127,6 @@ function handleSubmit(event: Event) {
         <option value="collaboration">Colaboración</option>
         <option value="other">Otro</option>
       </select>
-      <span aria-hidden="true">⌄</span>
     </div>
 
     <div class="field message-field">
@@ -113,7 +158,13 @@ function handleSubmit(event: Event) {
     </Transition>
 
     <div class="privacy-row">
-      <input id="contact-privacy" name="privacy" type="checkbox" required />
+      <input
+        id="contact-privacy"
+        v-model="privacyAccepted"
+        name="privacy"
+        type="checkbox"
+        required
+      />
       <label for="contact-privacy">
         He leído y acepto la
         <RouterLink to="/politica-privacidad">política de privacidad</RouterLink>.
@@ -121,8 +172,8 @@ function handleSubmit(event: Event) {
     </div>
 
     <div class="form-footer">
-      <button type="submit" aria-describedby="form-status">
-        Enviar mensaje <span aria-hidden="true">↗</span>
+      <button type="submit" :disabled="isSubmitting" aria-describedby="form-status">
+        {{ isSubmitting ? 'Enviando…' : 'Enviar mensaje' }}
       </button>
       <p id="form-status" role="status" aria-live="polite">{{ formStatus }}</p>
     </div>
@@ -133,6 +184,15 @@ function handleSubmit(event: Event) {
 .contact-form {
   width: 100%;
   color: var(--color-espresso);
+}
+.website-field {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .field-row {
   display: grid;
@@ -185,12 +245,6 @@ function handleSubmit(event: Event) {
   padding-right: 2rem;
   cursor: pointer;
 }
-.select-field > span {
-  position: absolute;
-  right: 0.2rem;
-  bottom: 0.65rem;
-  pointer-events: none;
-}
 .privacy-row {
   display: flex;
   align-items: flex-start;
@@ -227,6 +281,10 @@ function handleSubmit(event: Event) {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: background-color 180ms ease;
+}
+.form-footer button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 @media (hover: hover) and (pointer: fine) {
   .form-footer button:hover {
