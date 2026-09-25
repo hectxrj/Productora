@@ -24,7 +24,7 @@ import { legalConfig } from '@/config/legal'
           <dt>Domicilio</dt>
           <dd>{{ legalConfig.address }}</dd>
           <dt>Correo electrónico</dt>
-          <dd class="pending-value">{{ legalConfig.email }}</dd>
+          <dd><a :href="`mailto:${legalConfig.email}`">{{ legalConfig.email }}</a></dd>
           <template v-if="legalConfig.registry">
             <dt>Datos registrales</dt>
             <dd>{{ legalConfig.registry }}</dd>

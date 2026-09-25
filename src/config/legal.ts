@@ -3,7 +3,7 @@ export const legalConfig = {
   owner: 'Saioa Martín Sánchez',
   taxId: '',
   address: 'Santutxu 22, 13A',
-  email: '[Pendiente: correo electrónico de contacto]',
+  email: 'hello@theeyecode.com',
   registry: '',
   website: 'https://theeyecode.com/',
   updatedAt: '23 de septiembre de 2026',

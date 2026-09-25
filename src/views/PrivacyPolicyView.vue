@@ -22,7 +22,7 @@ import { legalConfig } from '@/config/legal'
           <dt>Dirección</dt>
           <dd>{{ legalConfig.address }}</dd>
           <dt>Contacto de privacidad</dt>
-          <dd class="pending-value">{{ legalConfig.email }}</dd>
+          <dd><a :href="`mailto:${legalConfig.email}`">{{ legalConfig.email }}</a></dd>
         </dl>
       </div>
     </section>
@@ -81,8 +81,8 @@ import { legalConfig } from '@/config/legal'
       <div class="legal-copy">
         <p>
           Puedes solicitar acceso, rectificación, supresión, oposición, limitación o portabilidad
-          escribiendo a <span class="pending-value">{{ legalConfig.email }}</span> e indicando el
-          derecho que deseas ejercer. También puedes presentar una reclamación ante la
+          escribiendo a <a :href="`mailto:${legalConfig.email}`">{{ legalConfig.email }}</a> e
+          indicando el derecho que deseas ejercer. También puedes presentar una reclamación ante la
           <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer"
             >Agencia Española de Protección de Datos</a
           >.
