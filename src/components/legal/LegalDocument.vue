@@ -16,11 +16,6 @@ defineProps<{
       <p>{{ intro }}</p>
     </header>
 
-    <aside class="legal-pending" role="note">
-      <strong>Documento pendiente de completar</strong>
-      <p>Antes de publicar la web debe incorporarse el correo electrónico de contacto.</p>
-    </aside>
-
     <div class="legal-body">
       <slot />
     </div>
@@ -53,22 +48,6 @@ defineProps<{
   max-width: 42rem;
   margin: 0;
   color: var(--color-text-muted);
-}
-.legal-pending {
-  margin: 2.5rem 0 0;
-  padding: 1.25rem 1.5rem;
-  border-left: 3px solid var(--color-camel);
-  background: var(--color-ivory);
-}
-.legal-pending strong {
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.legal-pending p {
-  margin: 0.35rem 0 0;
-  color: var(--color-text-muted);
-  font-size: 0.78rem;
 }
 .legal-body {
   display: grid;
@@ -114,10 +93,6 @@ defineProps<{
 }
 .legal-body :deep(a) {
   color: var(--color-espresso);
-}
-.legal-body :deep(.pending-value) {
-  color: #9b1c1c;
-  font-weight: 500;
 }
 .legal-updated {
   padding-top: 2rem;
